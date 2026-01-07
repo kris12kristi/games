@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Гра: Додавання та Віднімання</title>
+    <!-- Shared Styles -->
+    <link rel="stylesheet" href="../shared/css/base.css">
+    <link rel="stylesheet" href="../shared/css/header.css">
+    <link rel="stylesheet" href="../shared/css/modals.css">
+    <link rel="stylesheet" href="../shared/css/animations.css">
+    <!-- Game Specific Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="game-container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-left">
+                <button class="menu-btn" id="menuBtn" aria-label="Налаштування">
+                    <img src="../shared/assets/setting.png" alt="Settings" class="settings-icon">
+                </button>
+                <button class="menu-btn" id="fullscreenBtn" aria-label="Повний екран">⛶</button>
+                <button class="menu-btn" id="headerMobileNewGameBtn" aria-label="Нова гра" style="display: none;">
+                    <img src="../shared/assets/new-game.png" alt="New Game" class="settings-icon">
+                </button>
+                <button class="new-game-btn" id="newGameBtn">Нова гра</button>
+            </div>
+            <div class="timer" id="timer">
+                <span class="timer-prefix" id="timerPrefix">Твій час: &nbsp;</span>
+                <span id="timerValue">0:00</span>
+            </div>
+            <div class="score" id="score">
+                <span id="headerCorrect">✓ 0</span>
+                <span id="headerIncorrect">✗ 0</span>
+            </div>
+        </div>
+
+        <!-- Question Display -->
+        <div class="question-container">
+            <div class="question" id="question">10 + 7 =</div>
+        </div>
+
+        <!-- Feedback Message -->
+        <div class="feedback-message show" id="feedbackMessage">Обери правильну відповідь:</div>
+
+        <!-- Answer Buttons with Characters -->
+        <div class="answers-section">
+            <img src="assets/cat.png" alt="Cat" class="character character-left">
+            <div class="answers-grid">
+                <button class="answer-btn" data-answer="0">7</button>
+                <button class="answer-btn" data-answer="1">17</button>
+                <button class="answer-btn" data-answer="2">8</button>
+                <button class="answer-btn" data-answer="3">10</button>
+                <button class="answer-btn" data-answer="4">9</button>
+                <button class="answer-btn" data-answer="5">16</button>
+            </div>
+            <img src="assets/dog.png" alt="Dog" class="character character-right">
+        </div>
+
+        <!-- Bottom Controls -->
+        <div class="controls">
+            <div class="logo-container">
+                <img src="../shared/assets/logo.png" alt="Logo" class="footer-logo">
+            </div>
+            <button class="nav-btn" id="prevBtn" aria-label="Попереднє">◄</button>
+            <button class="question-info" id="questionInfo">4 з 12</button>
+            <button class="nav-btn" id="nextBtn" aria-label="Наступне">►</button>
+        </div>
+
+        <!-- Results Modal -->
+        <div class="results-modal" id="resultsModal">
+            <div class="results-content">
+                <h2 class="results-title">Гра завершена! 🎉</h2>
+                <div class="results-stats">
+                    <div class="stat-item correct-stat">
+                        <div class="stat-icon">✓</div>
+                        <div class="stat-label">Правильних:</div>
+                        <div class="stat-value" id="correctCount">0</div>
+                    </div>
+                    <div class="stat-item incorrect-stat">
+                        <div class="stat-icon">✗</div>
+                        <div class="stat-label">Неправильних:</div>
+                        <div class="stat-value" id="incorrectCount">0</div>
+                    </div>
+                    <div class="stat-item time-stat">
+                        <div class="stat-icon">⏱</div>
+                        <div class="stat-label">Час:</div>
+                        <div class="stat-value" id="finalTime">0:00</div>
+                    </div>
+                </div>
+                <div class="results-buttons">
+                    <button class="results-new-game-btn" id="resultsNewGameBtn">Нова гра</button>
+                    <button class="results-settings-btn" id="resultsSettingsBtn">Налаштування</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Modal -->
+        <div class="settings-modal" id="settingsModal">
+            <div class="settings-content">
+                <h2 class="settings-title">
+                    Налаштування гри
+                    <img src="../shared/assets/setting.png" alt="Settings" class="title-icon">
+                </h2>
+
+                <div class="settings-section">
+                    <h3 class="section-title">Операції:</h3>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="additionCheckbox" checked>
+                            <span class="checkbox-custom"></span>
+                            <span class="checkbox-text">Додавання</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="subtractionCheckbox" checked>
+                            <span class="checkbox-custom"></span>
+                            <span class="checkbox-text">Віднімання</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="threeNumbersCheckbox">
+                            <span class="checkbox-custom"></span>
+                            <span class="checkbox-text">Три числа (напр. 5+3-2)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h3 class="section-title">Діапазон чисел:</h3>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="range" value="20" id="range20" checked>
+                            <span class="radio-custom"></span>
+                            <span class="radio-text">До 20</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="range" value="100" id="range100">
+                            <span class="radio-custom"></span>
+                            <span class="radio-text">До 100</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="range" value="1000" id="range1000">
+                            <span class="radio-custom"></span>
+                            <span class="radio-text">До 1000</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h3 class="section-title">Таймер:</h3>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="timer" value="0" id="timerNone" checked>
+                            <span class="radio-custom"></span>
+                            <span class="radio-text">Звичайний</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="timer" value="60" id="timer60">
+                            <span class="radio-custom"></span>
+                            <span class="radio-text">1 хв</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="timer" value="120" id="timer120">
+                            <span class="radio-custom"></span>
+                            <span class="radio-text">2 хв</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="timer" value="180" id="timer180">
+                            <span class="radio-custom"></span>
+                            <span class="radio-text">3 хв</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="settings-buttons">
+                    <button class="settings-apply-btn" id="applySettingsBtn">Застосувати</button>
+                    <button class="settings-cancel-btn" id="cancelSettingsBtn">Скасувати</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Shared Scripts -->
+    <script src="../shared/js/shared-logic.js"></script>
+    <script src="../shared/js/game-engine.js"></script>
+    <!-- Game Specific Script -->
+    <script src="script.js"></script>
+</body>
+
+</html>

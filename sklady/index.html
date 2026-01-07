@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Натискай на листочки та промовляй склади</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Comic Sans MS", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: linear-gradient(180deg, #89f7fe 0%, #66a6ff 100%);
+      background-attachment: fixed;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      max-width: 1200px;
+      padding: 10px 20px;
+      box-sizing: border-box;
+    }
+
+    .mascot {
+      height: 140px;
+      width: auto;
+      transition: transform 0.3s ease;
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2));
+    }
+
+    .mascot:hover {
+      transform: scale(1.1) rotate(5deg);
+    }
+
+    .mascot-left {
+      border-radius: 20px; 
+    }
+
+    h1 {
+      text-align: center;
+      text-shadow: 2px 2px 0px #0056b3, 4px 4px 0px rgba(0,0,0,0.2);
+      font-size: 32px;
+      margin: 0 20px;
+      flex: 1;
+      line-height: 1.2;
+      color: #fff;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(130px, 1fr));
+      gap: 15px;
+      padding: 10px 20px;
+      max-width: 1100px;
+      width: 100%;
+      box-sizing: border-box;
+      margin-bottom: 20px;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 10px 8px 12px;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 6px 0px rgba(0,0,0,0.15), 0 10px 10px rgba(0,0,0,0.1);
+      transition: transform 0.1s;
+      border: 3px solid #fff;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card img,
+    .card .placeholder {
+      width: 100px;
+      height: 100px;
+      object-fit: contain;
+      margin-bottom: 6px;
+    }
+
+    .placeholder {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 18px;
+      background: #ffcc66;
+      color: #5b2b00;
+      font-weight: 700;
+      text-align: center;
+      padding: 4px;
+    }
+
+    .syllables {
+      display: flex;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .leaf-btn {
+      border: none;
+      cursor: pointer;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      font-size: 18px;
+      color: #b30000;
+      background: #ff9933;
+      box-shadow: 0 4px 0 #c46a10;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+
+    .leaf-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #c46a10;
+    }
+
+    .word-label {
+      font-size: 14px;
+      font-weight: bold;
+      color: #444;
+      margin-top: 6px;
+      text-align: center;
+    }
+
+    footer {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      padding: 20px 0 40px;
+      margin-top: auto; 
+    }
+
+    .footer-logo {
+      max-width: 600px;
+      width: 90%;
+      height: auto;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+    }
+
+    @media (max-width: 900px) {
+      .grid {
+        grid-template-columns: repeat(3, minmax(110px, 1fr));
+      }
+      .mascot {
+        height: 100px;
+      }
+      h1 {
+        font-size: 24px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .grid {
+        grid-template-columns: repeat(2, minmax(110px, 1fr));
+      }
+      header {
+        flex-direction: column;
+        gap: 10px;
+      }
+      .header-images {
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+      }
+      .mascot {
+        height: 80px;
+      }
+      h1 {
+        order: 2;
+        font-size: 22px;
+        margin-top: 5px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-images" style="display: contents;">
+        <img src="brovko.png" alt="Бровко" class="mascot mascot-left">
+    </div>
+    <h1>НАТИСКАЙ ТА ПРОМОВЛЯЙ СКЛАДИ</h1>
+    <div class="header-images" style="display: contents;">
+        <img src="myrchuk.png" alt="Мурчик" class="mascot mascot-right">
+    </div>
+  </header>
+
+  <style>
+      @media (max-width: 600px) {
+          header .header-images { display: flex !important; width: 100%; justify-content: space-between; }
+          header { flex-direction: column; }
+      }
+  </style>
+
+  <div id="grid" class="grid"></div>
+
+  <footer>
+      <img src="logomrbr (2).png" alt="Логотип Майстерня Казок" class="footer-logo">
+  </footer>
+
+  <script>
+    const cards = [
+      {
+        word: "ківі",
+        img: "https://cdn.pixabay.com/photo/2022/08/13/13/04/kiwi-7383580_1280.png",
+        color: "#d6f58d",
+        syllables: ["КІ", "ВІ"]
+      },
+      {
+        word: "лупа",
+        img: "https://cdn.pixabay.com/photo/2016/03/31/19/39/cartoon-1295191_1280.png",
+        color: "#b9f2ff",
+        syllables: ["ЛУ", "ПА"]
+      },
+      {
+        word: "муха",
+        img: "https://cdn.pixabay.com/photo/2014/04/03/10/00/fly-309575_1280.png",
+        color: "#e5e5e5",
+        syllables: ["МУ", "ХА"]
+      },
+      {
+        word: "ваза",
+        img: "https://cdn.pixabay.com/photo/2012/04/13/19/59/flower-vase-33448_1280.png",
+        color: "#a6c8ff",
+        syllables: ["ВА", "ЗА"]
+      },
+      {
+        word: "жаба",
+        img: "https://cdn.pixabay.com/photo/2025/11/14/22/02/frog-9957389_1280.png",
+        color: "#b5ff9f",
+        syllables: ["ЖА", "БА"]
+      },
+      {
+        word: "лама",
+        img: "https://cdn.pixabay.com/photo/2012/04/18/19/14/llama-37606_1280.png",
+        color: "#ffe0f3",
+        syllables: ["ЛА", "МА"]
+      },
+      {
+        word: "мило",
+        img: "https://png.pngtree.com/png-clipart/20250604/original/pngtree-cute-soap-with-bubbles-cartoon-png-image_21125234.png",
+        color: "#c89cff",
+        syllables: ["МИ", "ЛО"]
+      },
+      {
+        word: "сова",
+        img: "https://cdn.pixabay.com/photo/2019/04/10/14/46/owl-4117226_1280.png",
+        color: "#ffd2a1",
+        syllables: ["СО", "ВА"]
+      },
+      {
+        word: "миша",
+        img: "https://cdn.pixabay.com/photo/2020/01/10/21/22/mouse-4756298_960_720.png",
+        color: "#f7ffc4",
+        syllables: ["МИ", "ША"]
+      },
+      {
+        word: "піна",
+        img: "https://cdn.pixabay.com/photo/2018/03/08/20/51/bathroom-3209837_960_720.png",
+        color: "#d0f4ff",
+        syllables: ["ПІ", "НА"]
+      },
+      {
+        word: "губи",
+        img: "https://cdn.pixabay.com/photo/2016/08/09/15/25/mouth-1580911_960_720.png",
+        color: "#ffb3c6",
+        syllables: ["ГУ", "БИ"]
+      },
+      {
+        word: "піца",
+        img: "https://cdn.pixabay.com/photo/2022/01/19/07/18/pizza-6948995_960_720.png",
+        color: "#ffe29a",
+        syllables: ["ПІ", "ЦА"]
+      },
+      {
+        word: "діти",
+        img: "https://cdn.pixabay.com/photo/2013/07/13/12/43/kids-160168_960_720.png",
+        color: "#c0ffe0",
+        syllables: ["ДІ", "ТИ"]
+      },
+      {
+        word: "кеди",
+        img: "https://cdn.pixabay.com/photo/2012/04/05/01/01/athletic-shoes-25493_960_720.png",
+        color: "#c0d9ff",
+        syllables: ["КЕ", "ДИ"]
+      },
+      {
+        word: "вухо",
+        img: "https://cdn.pixabay.com/photo/2025/06/16/16/47/ear-9663602_960_720.png",
+        color: "#ffd6b0",
+        syllables: ["ВУ", "ХО"]
+      }
+    ];
+
+    const grid = document.getElementById("grid");
+
+    cards.forEach(card => {
+      const cardEl = document.createElement("div");
+      cardEl.className = "card";
+
+      if (card.img) {
+        const img = document.createElement("img");
+        img.src = card.img;
+        img.alt = card.word;
+        cardEl.appendChild(img);
+      } else {
+        const ph = document.createElement("div");
+        ph.className = "placeholder";
+        ph.style.background = card.color || "#ffd27f";
+        ph.textContent = card.word.toUpperCase();
+        cardEl.appendChild(ph);
+      }
+
+      const syllablesWrap = document.createElement("div");
+      syllablesWrap.className = "syllables";
+
+      card.syllables.forEach(syl => {
+        const btn = document.createElement("button");
+        btn.className = "leaf-btn";
+        btn.textContent = syl;
+        btn.addEventListener("click", () => playSyllable(syl));
+        syllablesWrap.appendChild(btn);
+      });
+
+      cardEl.appendChild(syllablesWrap);
+
+      const wordLabel = document.createElement("div");
+      wordLabel.className = "word-label";
+      wordLabel.textContent = card.word.toUpperCase();
+      cardEl.appendChild(wordLabel);
+
+      grid.appendChild(cardEl);
+    });
+
+    const audioBase = './sounds/';
+    const audioExts = ['mp3', 'ogg', 'wav'];
+    const audioMap = {}; 
+
+    const customAudioFiles = { 
+       'КІ': '1.1KI.mp3', 'ВІ': '1.2VI.mp3', 'ЛУ': '2.1LU.mp3', 'ПА': '2.2PA.mp3', 
+       'МУ': '3.1MY.mp3', 'ХА': '3.2HA.mp3', 'ВА': '4.1VA.mp3', 'ЗА': '4.2ZA.mp3', 
+       'ЖА': '5.1JA.mp3', 'БА': '5.2BA.mp3', 'ЛА': '6.1LA.mp3', 'МА': '6.2MA.mp3', 
+       'МИ': '7.1MU.mp3', 'ЛО': '7.2LO.mp3', 'СО': '8.1SO.mp3', 
+       'ША': '9.2SHA.mp3', 'ПІ': '10.1PI.mp3', 'НА': '10.2NA.mp3', 
+       'ГУ': '11.1GU.mp3', 'БИ': '11.2BU.mp3', 'ЦА': '12.2TSA.mp3', 
+       'ДІ': '13.1DI.mp3', 'ТИ': '13.2TU.mp3', 'КЕ': '14.1KE.mp3', 
+       'ДИ': '14.2DU.mp3', 'ВУ': '15.1WU.mp3', 'ХО': '15.2HO.mp3'
+    };
+ 
+    async function preloadSyllableAudio() {
+      const allSyllables = new Set();
+      cards.forEach(c => c.syllables.forEach(s => allSyllables.add(s)));
+
+      for (const syl of allSyllables) {
+        if (customAudioFiles[syl]) {
+          audioMap[syl] = audioBase + customAudioFiles[syl];
+          continue;
+        }
+
+        const encoded = encodeURIComponent(syl);
+        let found = false;
+        for (const ext of audioExts) {
+          const url = `${audioBase}${encoded}.${ext}`;
+          try {
+            const res = await fetch(url, { method: 'HEAD' });
+            if (res.ok) {
+              audioMap[syl] = url;
+              found = true;
+              break;
+            }
+          } catch (e) {
+          }
+        }
+        if (!found) audioMap[syl] = null; 
+      }
+    }
+
+    async function playSyllable(text) {
+      const fileUrl = audioMap[text];
+      if (fileUrl) {
+        const a = new Audio(fileUrl);
+        try {
+          await a.play();
+          return;
+        } catch (e) {
+        }
+      }
+      speakSyllable(text);
+    }
+
+    function speakSyllable(text) {
+      if (!("speechSynthesis" in window)) {
+        alert("Озвучка не підтримується у цьому браузері.");
+        return;
+      }
+
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "uk-UA"; 
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(utter);
+    }
+
+    preloadSyllableAudio();
+  </script>
+</body>
+</html>
