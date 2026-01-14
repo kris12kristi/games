@@ -4,6 +4,7 @@
     justify-content: space-between;
     align-items: center;
     width: 100%;
+    padding: 15px;
     position: relative;
     z-index: 10;
 }
@@ -30,6 +31,12 @@
 }
 
 .settings-icon {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.fullscreen-icon {
     width: 40px;
     height: 40px;
     object-fit: contain;

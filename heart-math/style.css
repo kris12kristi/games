@@ -1,0 +1,851 @@
+/* Game Specific Styles */
+
+.game-container {
+    background-image: url('assets/background.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    overflow-x: hidden;
+    overflow-y: auto;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    /* min-height: 100vh; */
+    /* padding-top: 100px; */
+}
+
+.header {
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 15px;
+    box-sizing: border-box;
+    z-index: 1000;
+}
+
+.game-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-evenly;
+    flex: 1;
+    position: relative;
+    padding: 60px 20px 40px 20px;
+}
+
+.lives-container {
+    display: none !important;
+}
+
+/* Decorative Character */
+.character-left {
+    position: absolute;
+    left: 40px;
+    bottom: 20px;
+    width: 320px;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.character-left img {
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.15));
+}
+
+@media (max-width: 1300px) {
+    .character-left {
+        width: 250px;
+        left: 20px;
+    }
+}
+
+@media (max-width: 1100px) {
+    .character-left {
+        display: none;
+    }
+}
+
+/* Target Display */
+.target-display {
+    background: #FFFFFF;
+    border: 6px solid #d13638;
+    border-radius: 50%;
+    width: 90px;
+    height: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 44px;
+    font-weight: 900;
+    color: #d13638;
+    margin-top: -50px;
+    margin-bottom: 11px;
+    box-shadow: 0 8px 15px rgba(255, 77, 109, 0.2);
+    animation: bounce 2s infinite;
+    flex-shrink: 0;
+}
+
+/* Heart Assembly Area */
+.heart-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: -13px;
+}
+
+.heart-assembly-area {
+    display: flex;
+    position: relative;
+    width: 290px;
+    height: 280px;
+    justify-content: center;
+}
+
+.left-part-heart,
+.right-part-placeholder {
+    width: 160px;
+    height: 280px;
+    position: relative;
+}
+
+.left-part-heart img,
+.right-part-placeholder img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.right-part-placeholder img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    opacity: 0.2;
+    filter: grayscale(0.5);
+}
+
+.right-part-placeholder {
+    margin-left: -23px;
+    /* Bring halves closer */
+    width: 172px;
+    height: 280px;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.right-part-placeholder.drag-over img {
+    opacity: 1;
+    filter: none;
+}
+
+.right-part-placeholder.assembled img {
+    opacity: 1;
+    filter: none;
+}
+
+.right-part-placeholder.assembled {
+    border-color: transparent;
+}
+
+.right-part-placeholder #rightValue {
+    position: absolute;
+    top: 45%;
+    left: 45%;
+    transform: translate(-50%, -50%);
+    font-size: 60px;
+    font-weight: 900;
+    color: #810101;
+    text-shadow: 3px 3px 0 rgba(0, 0, 0, 0.2);
+    z-index: 2;
+}
+
+/* Equation Display above the heart */
+.equation-display {
+    position: absolute;
+    top: -40px;
+    left: 50%;
+    transform: translateX(-50%) scale(0.8);
+    font-size: 56px;
+    font-weight: 900;
+    color: #FF4D6D;
+    text-shadow:
+        3px 3px 0 #FFFFFF,
+        -1px -1px 0 #FFFFFF,
+        1px -1px 0 #FFFFFF,
+        -1px 1px 0 #FFFFFF,
+        1px 1px 0 #FFFFFF,
+        5px 5px 15px rgba(0, 0, 0, 0.2);
+    z-index: 30;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+.equation-display.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) scale(1.1);
+}
+
+/* Final Heart Reward Visual */
+.final-heart-overlay {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%) scale(0.9);
+    width: 320px;
+    height: 280px;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 20;
+}
+
+.final-heart-overlay.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) scale(1.1);
+}
+
+.final-heart-overlay img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 10px 20px rgba(255, 77, 109, 0.4));
+}
+
+.heart-assembly-area.reward-mode>*:not(.final-heart-overlay):not(.equation-display) {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease;
+}
+
+.left-part-heart #leftValue {
+    position: absolute;
+    top: 45%;
+    left: 55%;
+    transform: translate(-50%, -50%);
+    font-size: 60px;
+    font-weight: 900;
+    color: #FFFFFF;
+    text-shadow: 3px 3px 0 rgba(0, 0, 0, 0.2);
+    z-index: 2;
+}
+
+/* Choices Area */
+/* Heart Tracker above the choices */
+.heart-tracker {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+    justify-content: center;
+}
+
+.progress-heart {
+    width: 25px;
+    height: 25px;
+    background-image: url('assets/heart.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    filter: grayscale(1) opacity(0.3);
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.progress-heart.active {
+    filter: none;
+    opacity: 1;
+    transform: scale(1.2);
+}
+
+/* Key Tracker above the chest */
+.key-tracker {
+    display: flex;
+    flex-direction: column;
+    /* Changed to arrange hint above keys */
+    align-items: center;
+    gap: 15px;
+    position: absolute;
+    top: -155px;
+    /* Increased to fit hint and vertical columns */
+    left: 55%;
+    transform: translateX(-50%);
+    justify-content: flex-end;
+    z-index: 15;
+    width: 280px;
+    /* Width to accommodate text */
+}
+
+.key-hint {
+    font-size: 16px;
+    color: #4A4A8C;
+    font-weight: bold;
+    text-align: center;
+    line-height: 1.2;
+    text-shadow: 1px 1px 0 #fff;
+    background: rgba(255, 255, 255, 0.6);
+    padding: 5px 10px;
+    border-radius: 10px;
+}
+
+.key-columns-wrapper {
+    display: flex;
+    gap: 15px;
+    align-items: flex-end;
+}
+
+.key-column {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.progress-key {
+    width: 40px;
+    /* Increased from 25px */
+    height: 40px;
+    /* Increased from 25px */
+    background-image: url('assets/key.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    filter: grayscale(1) opacity(0.3);
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.progress-key.active {
+    filter: none;
+    opacity: 1;
+    transform: scale(1.15);
+}
+
+/* Layout for Choices and Chest */
+.choices-and-chest-area {
+    width: 100%;
+    max-width: 1200px;
+    padding: 0 20px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.choices-container {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+    z-index: 10;
+    width: 100%;
+}
+
+.chest-container {
+    width: 195px;
+    /* Increased by 30% from 150px */
+    height: 195px;
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* On smaller screens, the chest might overlap, so we push it down */
+@media (max-width: 1100px) {
+    .choices-and-chest-area {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .chest-container {
+        position: static;
+        transform: none;
+    }
+}
+
+.chest-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    /* filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.2)); */
+}
+
+.key-img {
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%) scale(0);
+    width: 60px;
+    height: auto;
+    z-index: 5;
+    transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.key-reveal .key-img {
+    transform: translateX(-50%) scale(1) translateY(-20px);
+    opacity: 1;
+}
+
+.choice-heart {
+    width: 90px;
+    height: 144px;
+    position: relative;
+    cursor: grab;
+    transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), filter 0.2s;
+    touch-action: none;
+    will-change: transform;
+    user-select: none;
+}
+
+.choice-heart:active {
+    cursor: grabbing;
+    transform: scale(1.1);
+}
+
+.choice-heart img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.1));
+    pointer-events: none;
+}
+
+.choice-heart .choice-value {
+    position: absolute;
+    top: 45%;
+    left: 45%;
+    transform: translate(-50%, -50%);
+    font-size: 36px;
+    font-weight: 900;
+    color: #4A4A8C;
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* Dragging State */
+.choice-heart.dragging {
+    opacity: 1;
+    z-index: 1000;
+    transition: none !important;
+    cursor: grabbing;
+}
+
+/* Animations */
+@keyframes bounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.correct-animation {
+    animation: successPulse 0.5s ease-out;
+}
+
+@keyframes successPulse {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.2);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Fact Modal Backdrop */
+#factModal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(74, 74, 140, 0.85);
+    backdrop-filter: blur(8px);
+    z-index: 20000;
+    align-items: center;
+    justify-content: center;
+}
+
+#factModal.show {
+    display: flex;
+}
+
+/* Fact Modal specific styles */
+.fact-modal-content {
+    background: #FFFFFF;
+    border: 8px solid #FF4D6D;
+    border-radius: 40px;
+    padding: 30px;
+    max-width: 600px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    animation: slideDown 0.5s ease;
+}
+
+.fact-image-container {
+    width: 100%;
+    border-radius: 20px;
+    overflow: hidden;
+    /* box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1); */
+}
+
+.fact-image-container img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+#closeFactBtn {
+    background: linear-gradient(135deg, #FF6B6B 0%, #E83E8C 100%);
+    border: 4px solid #B01E55;
+    border-radius: 20px;
+    color: #FFFFFF;
+    font-size: 24px;
+    font-weight: 900;
+    padding: 12px 40px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    box-shadow: 0 6px 0 #B01E55;
+}
+
+#closeFactBtn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 0 #B01E55;
+}
+
+#closeFactBtn:active {
+    transform: translateY(2px);
+    box-shadow: 0 3px 0 #B01E55;
+}
+
+/* Controls Box */
+.controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    background: rgba(255, 255, 255, 0.7);
+    padding: 10px 15px;
+    border-radius: 20px;
+    border: 4px solid #4A4A8C;
+    margin-bottom: 20px;
+    position: relative;
+    width: 100%;
+}
+
+.logo-container {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 5px 15px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 70%;
+}
+
+.footer-logo {
+    height: 40px;
+    width: auto;
+    object-fit: contain;
+}
+
+.game-instructions {
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: bold;
+    color: #4A4A8C;
+}
+
+/* Start Overlay */
+.start-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(74, 74, 140, 0.9);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 30000;
+    transition: opacity 0.5s ease;
+}
+
+.start-content {
+    background: #FFFFFF;
+    border: 8px solid #FF4D6D;
+    border-radius: 40px;
+    padding: 40px 60px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+    animation: slideDown 0.5s ease;
+    max-width: 90%;
+}
+
+.start-title {
+    font-size: 48px;
+    color: #4A4A8C;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.1);
+}
+
+.start-description {
+    font-size: 22px;
+    color: #666;
+    margin-bottom: 20px;
+    line-height: 1.4;
+}
+
+.move-hint {
+    margin-bottom: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.hint-icon {
+    width: 60px;
+    height: auto;
+    animation: handMove 2s ease-in-out infinite;
+    display: none;
+}
+
+.mouse-hint {
+    display: block;
+}
+
+.move-text {
+    font-size: 18px;
+    color: #4A4A8C;
+    font-weight: bold;
+    margin-top: 5px;
+    max-width: 300px;
+}
+
+@keyframes handMove {
+
+    0%,
+    100% {
+        transform: translateX(-50px);
+    }
+
+    50% {
+        transform: translateX(50px);
+    }
+}
+
+.start-btn {
+    background: linear-gradient(135deg, #FF6B6B 0%, #E83E8C 100%);
+    border: 4px solid #B01E55;
+    border-radius: 20px;
+    color: #FFFFFF;
+    font-size: 32px;
+    font-weight: 900;
+    padding: 15px 40px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    box-shadow: 0 8px 0 #B01E55;
+}
+
+.start-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 13px 0 #B01E55;
+}
+
+.start-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 4px 0 #B01E55;
+}
+
+/* Error Message Overlay */
+.error-message-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    max-width: fit-content;
+    max-height: fit-content;
+    background: #FFFFFF;
+    border: 6px solid #FF4D6D;
+    border-radius: 40px;
+    padding: 30px 50px;
+    font-size: 38px;
+    font-weight: 900;
+    color: #4A4A8C;
+    z-index: 9999;
+    text-align: center;
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.5);
+    pointer-events: none;
+    animation: bounce 0.5s ease;
+}
+
+.error-message-overlay.show {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Animations from shared */
+@keyframes slideDown {
+    0% {
+        transform: translateY(-100px);
+        opacity: 0;
+    }
+
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .header {
+        padding: 8px 15px !important;
+    }
+
+    .game-container {
+        padding-top: 60px;
+    }
+
+    .heart-assembly-area {
+        width: 240px;
+        height: 210px;
+    }
+
+    .left-part-heart,
+    .right-part-placeholder {
+        width: 120px;
+        height: 210px;
+    }
+
+    .left-part-heart #leftValue {
+        font-size: 40px;
+    }
+
+    .choice-heart {
+        width: 70px;
+        height: 110px;
+    }
+
+    .choice-heart .choice-value {
+        font-size: 24px;
+    }
+
+    .target-display {
+        width: 80px;
+        height: 80px;
+        font-size: 36px;
+    }
+
+    .logo-container {
+        display: none;
+    }
+
+    .start-content {
+        padding: 30px 20px;
+    }
+
+    .start-title {
+        font-size: 36px;
+    }
+
+    .start-btn {
+        font-size: 24px;
+        padding: 12px 30px;
+    }
+
+
+}
+
+/* Final Results Modal Custom CSS */
+.results-modal {
+    display: none !important;
+}
+
+.results-modal.show {
+    display: flex !important;
+}
+
+.results-content {
+    max-width: 650px !important;
+    /* Slightly wider to accommodate video */
+    width: 95% !important;
+    background: radial-gradient(circle, #FFFFFF 0%, #f5c8e2 100%);
+}
+
+.settings-content {
+    background: radial-gradient(circle, #FFFFFF 0%, #f5c8e2 100%);
+}
+
+.results-message {
+    font-size: 22px;
+    color: #ab0b03;
+    font-weight: bold;
+    margin-bottom: 20px;
+    line-height: 1.4;
+    text-align: center;
+}
+
+.video-container {
+    position: relative;
+    padding-bottom: 56.25%;
+    /* 16:9 Aspect Ratio */
+    height: 0;
+    overflow: hidden;
+    width: 100%;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    margin-bottom: 25px;
+    background: #000;
+}
+
+.video-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+@media (max-width: 600px) {
+    .results-message {
+        font-size: 18px;
+    }
+
+    .results-title {
+        font-size: 32px;
+    }
+}
