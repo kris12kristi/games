@@ -34,6 +34,23 @@
     padding: 60px 20px 40px 20px;
 }
 
+
+/* @media (max-width: 768px) {
+    .game-area {
+        padding: 0px 20px 70px 20px !important;
+    }
+} */
+@media (max-width: 768px) {
+    .controls {
+        margin-bottom: 90px !important;
+    }
+
+    .game-instructions {
+        height: 35px !important;
+        font-size: 18px !important;
+    }
+}
+
 .lives-container {
     display: none !important;
 }
@@ -360,7 +377,7 @@
 @media (max-width: 1100px) {
     .choices-and-chest-area {
         flex-direction: column;
-        gap: 20px;
+        gap: 0px;
     }
 
     .chest-container {
@@ -582,6 +599,7 @@
     font-size: 20px;
     font-weight: bold;
     color: #4A4A8C;
+    text-align: center;
 }
 
 /* Start Overlay */
@@ -761,22 +779,23 @@
 
     .left-part-heart img,
     .right-part-placeholder img {
-        width: 97%;
-        height: 95%;
+        width: 117%;
+        height: 82%;
     }
 
     .right-part-placeholder img {
         width: 120%;
-        height: 96%;
+        height: 82%;
     }
 
     .left-part-heart #leftValue,
     .right-part-placeholder #rightValue {
         font-size: 32px;
+        top: 35%;
     }
 
     .choice-heart {
-        width: 60px;
+        width: 48px;
         height: 100px;
     }
 
