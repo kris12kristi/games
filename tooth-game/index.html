@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Спритні лапки: Склади слово</title>
+    <!-- Shared Styles -->
+    <link rel="stylesheet" href="../shared/css/base.css">
+    <link rel="stylesheet" href="../shared/css/header.css">
+    <link rel="stylesheet" href="../shared/css/modals.css">
+    <link rel="stylesheet" href="../shared/css/animations.css">
+    <!-- Game Specific Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="game-container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-left">
+                <button class="menu-btn" id="menuBtn" aria-label="Налаштування">
+                    <img src="../shared/assets/settings.svg" alt="Settings" class="settings-icon">
+                </button>
+                <button class="menu-btn" id="fullscreenBtn" aria-label="Повний екран">
+                    <img src="../shared/assets/fullscreen.svg" alt="Fullscreen" class="fullscreen-icon">
+                </button>
+                <button class="menu-btn" id="headerMobileNewGameBtn" style="display: none;" aria-label="Нова гра">
+                    <img src="../shared/assets/new-game.png" alt="New Game" class="settings-icon">
+                </button>
+                <button class="new-game-btn" id="newGameBtn">Нова гра</button>
+            </div>
+            <div class="timer" id="timer">
+                <span class="timer-prefix">Час: </span>
+                <span id="timerValue">0:00</span>
+            </div>
+            <div class="score" id="score">
+                <span id="headerCorrect">✓ 0</span>
+                <span id="headerIncorrect">✗ 0</span>
+            </div>
+        </div>
+
+        <!-- Game Area -->
+        <div id="gameArea" class="game-area">
+            <!-- Decorative Characters -->
+            <div class="cat-container">
+                <img src="assets/cat-general.png" alt="Кіт Мурчик" id="catImg">
+            </div>
+            <div class="dog-container">
+                <img src="assets/dog-general.png" alt="Собака Бровко" id="dogImg">
+            </div>
+
+
+            <!-- Choice Area (Middle) -->
+            <div class="choice-area">
+                <div class="choice-container" id="choiceContainer">
+                    <!-- Letter teeth will be generated here -->
+                </div>
+            </div>
+
+            <!-- Word Display (Bottom) -->
+            <div class="word-container" id="wordContainer">
+                <!-- Word placeholder teeth will be generated here -->
+            </div>
+
+            <!-- Plain Text Word Display -->
+            <div id="wordTextDisplay" class="word-text-display"></div>
+
+            <div id="errorMessage" class="error-message-overlay"> Спробуй ще! </div>
+        </div>
+
+        <!-- Bottom Controls -->
+        <div class="controls">
+            <div class="logo-container">
+                <img src="../shared/assets/logo.png" alt="Logo" class="footer-logo">
+            </div>
+            <div class="game-instructions">Перетягни пропущені літери на свої місця!</div>
+        </div>
+
+        <!-- Start Overlay -->
+        <div class="start-overlay" id="startOverlay">
+            <div class="start-content">
+                <h1 class="start-title">🐾 Спритні лапки: Склади слово 🐾</h1>
+                <div class="name-input-container">
+                    <label for="playerNameInput" class="name-label">Моє ім'я:</label>
+                    <input type="text" id="playerNameInput" class="name-input" placeholder="Введіть ім'я..."
+                        maxlength="200">
+                </div>
+                <div class="category-selection">
+                    <h3 class="category-title">Обери категорію:</h3>
+                    <div class="category-options">
+                        <label class="category-label">
+                            <input type="radio" name="wordCategory" value="insects" checked>
+                            <span class="category-card">
+                                <span class="category-icon">🐝</span>
+                                <span class="category-name">Комахи</span>
+                            </span>
+                        </label>
+                        <label class="category-label">
+                            <input type="radio" name="wordCategory" value="birds">
+                            <span class="category-card">
+                                <span class="category-icon">🐦</span>
+                                <span class="category-name">Птахи</span>
+                            </span>
+                        </label>
+                        <label class="category-label">
+                            <input type="radio" name="wordCategory" value="animals">
+                            <span class="category-card">
+                                <span class="category-icon">🦊</span>
+                                <span class="category-name">Дикі тварини</span>
+                            </span>
+                        </label>
+                        <label class="category-label">
+                            <input type="radio" name="wordCategory" value="care">
+                            <span class="category-card">
+                                <span class="category-icon">
+                                    <img src="assets/tooth/tooth.png" alt="Зуби" class="category-icon-img">
+                                </span>
+                                <span class="category-name">Догляд за зубами</span>
+                            </span>
+                        </label>
+                        <label class="category-label">
+                            <input type="radio" name="wordCategory" value="sea">
+                            <span class="category-card">
+                                <span class="category-icon">🐙</span>
+                                <span class="category-name">Морські тварини</span>
+                            </span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="difficulty-selection">
+                    <h3 class="category-title">Обери складність:</h3>
+                    <div class="difficulty-options">
+                        <label class="difficulty-chip">
+                            <input type="radio" name="wordDifficulty" value="easy" checked>
+                            <span class="chip-content">
+                                <span class="chip-name">Простий</span>
+                                <span class="chip-desc">(Тільки голосні)</span>
+                            </span>
+                        </label>
+                        <label class="difficulty-chip">
+                            <input type="radio" name="wordDifficulty" value="hard">
+                            <span class="chip-content">
+                                <span class="chip-name">Складний</span>
+                                <span class="chip-desc">(Будь-які літери)</span>
+                            </span>
+                        </label>
+                    </div>
+                </div>
+                <button class="start-btn" id="startBtn">Поїхали!</button>
+            </div>
+        </div>
+
+        <!-- Results Modal -->
+        <div class="results-modal" id="resultsModal">
+            <div class="results-content">
+                <h2 class="results-title">Чудова робота! 🎉</h2>
+                <p class="results-message">Ти зібрав усі слова! Твої зубки тепер сяють!</p>
+                <div class="results-stats">
+                    <div class="stat-item correct-stat">
+                        <span class="stat-icon">✓</span>
+                        <span class="stat-label">Слів зібрано:</span>
+                        <span id="finalWords" class="stat-value">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-icon">⏱</span>
+                        <span class="stat-label">Твій час:</span>
+                        <span id="finalTime" class="stat-value">0:00</span>
+                    </div>
+                </div>
+                <div class="results-buttons">
+                    <button class="results-new-game-btn" id="resultsNewGameBtn">Грати знову</button>
+                    <button class="results-settings-btn" id="resultsSettingsBtn">Налаштування</button>
+                    <button class="results-cert-btn" id="resultsCertBtn">Мій сертифікат</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Certificate Modal -->
+        <div class="cert-modal" id="certModal">
+            <div class="cert-content">
+                <div class="cert-canvas-container">
+                    <canvas id="certCanvas"></canvas>
+                </div>
+                <div class="cert-buttons">
+                    <button class="cert-download-btn" id="downloadCertBtn">Завантажити 📥</button>
+                    <button class="cert-close-btn" id="closeCertBtn">Закрити</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Modal -->
+        <div class="settings-modal" id="settingsModal">
+            <div class="settings-content">
+                <h2 class="settings-title">
+                    Налаштування
+                    <img src="../shared/assets/setting.png" alt="Settings" class="title-icon">
+                </h2>
+                <div class="settings-section">
+                    <h3 class="section-title">Складність:</h3>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="difficulty" value="easy" checked>
+                            <span class="radio-custom"></span><span class="radio-text">Простий (тільки голосні)</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="difficulty" value="hard">
+                            <span class="radio-custom"></span><span class="radio-text">Складний (будь-які літери)</span>
+                        </label>
+                    </div>
+                </div>
+                <div class="settings-section">
+                    <h3 class="section-title">Категорія:</h3>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="difficultyCategory" value="insects" checked id="setInsects">
+                            <span class="radio-custom"></span><span class="radio-text">Комахи</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="difficultyCategory" value="birds" id="setBirds">
+                            <span class="radio-custom"></span><span class="radio-text">Птахи</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="difficultyCategory" value="animals" id="setAnimals">
+                            <span class="radio-custom"></span><span class="radio-text">Дикі тварини</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="difficultyCategory" value="care" id="setCare">
+                            <span class="radio-custom"></span><span class="radio-text">Догляд за зубами</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="difficultyCategory" value="sea" id="setSea">
+                            <span class="radio-custom"></span><span class="radio-text">Морські тварини</span>
+                        </label>
+                    </div>
+                </div>
+                <div class="settings-buttons">
+                    <button class="settings-apply-btn" id="applySettingsBtn">Застосувати</button>
+                    <button class="settings-cancel-btn" id="cancelSettingsBtn">Скасувати</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../shared/js/shared-logic.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
