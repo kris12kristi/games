@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Рефлексія навчального року з Бровком та Мурчиком</title>
+    <!-- Shared Styles -->
+    <link rel="stylesheet" href="../shared/css/base.css">
+    <link rel="stylesheet" href="../shared/css/header.css">
+    <link rel="stylesheet" href="../shared/css/modals.css">
+    <link rel="stylesheet" href="../shared/css/animations.css">
+    <!-- Game Specific Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="game-container">
+        <!-- Background Decor -->
+        <div class="bg-clouds">
+            <div class="cloud cloud-1"></div>
+            <div class="cloud cloud-2"></div>
+            <div class="cloud cloud-3"></div>
+        </div>
+        <div class="bg-butterflies">
+            <div class="butterfly butterfly-1">🦋</div>
+            <div class="butterfly butterfly-2">🦋</div>
+        </div>
+
+        <!-- Header -->
+        <div class="header">
+            <div class="header-left">
+                <button class="menu-btn" id="menuBtn" aria-label="Налаштування">
+                    <img src="../shared/assets/settings.svg" alt="Settings" class="settings-icon">
+                </button>
+                <button class="menu-btn" id="fullscreenBtn" aria-label="Повний екран">
+                    <img src="../shared/assets/fullscreen.svg" alt="Fullscreen" class="fullscreen-icon">
+                </button>
+                <button class="menu-btn" id="headerMobileNewGameBtn" style="display: none;" aria-label="Нова гра">
+                    <img src="../shared/assets/new-game.png" alt="New Game" class="settings-icon">
+                </button>
+                <button class="new-game-btn" id="newGameBtn">Нова гра</button>
+                <img src="../shared/assets/logo.png" alt="Logo" class="header-logo">
+            </div>
+            
+            <div class="progress-display">
+                <span class="progress-label">Відкрито квіточок:</span>
+                <span class="progress-value" id="progressValue">0 / 30</span>
+            </div>
+
+            <div class="score" style="visibility: hidden; width: 0; padding: 0; margin: 0;"></div>
+        </div>
+
+        <!-- Game Area -->
+        <main class="game-area">
+            <!-- Title Header -->
+            <div class="title-container">
+                <h1 class="game-title">Рефлексія навчального року</h1>
+                <p class="game-subtitle">Натисни на квіточку, щоб відкрити запитання</p>
+            </div>
+
+            <!-- Flowers Grid Container -->
+            <div class="flowers-grid-container">
+                <div class="flowers-grid" id="flowersGrid">
+                    <!-- Dynamic Flowers will be generated here -->
+                </div>
+            </div>
+        </main>
+
+        <!-- Question Modal (Popup) -->
+        <div id="questionModal" class="modal-overlay">
+            <div class="question-card">
+                <div class="question-number-badge">
+                    <span id="modalQuestionNumber">10</span>
+                </div>
+                <div class="question-content">
+                    <p id="modalQuestionText">Яку свою перемогу Ви вважаєте найбільшою?</p>
+                </div>
+                <button class="continue-btn" id="continueQuestionBtn">Продовжити</button>
+            </div>
+        </div>
+
+        <!-- Settings Modal -->
+        <div class="settings-modal" id="settingsModal">
+            <div class="settings-content">
+                <h2 class="settings-title">
+                    Налаштування гри
+                    <img src="../shared/assets/setting.png" alt="Settings" class="title-icon">
+                </h2>
+                
+                <div class="settings-section">
+                    <h3 class="section-title">Кількість квіточок на галявині:</h3>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="flowerCount" value="12">
+                            <span class="radio-custom"></span><span class="radio-text">12 квітів</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="flowerCount" value="18">
+                            <span class="radio-custom"></span><span class="radio-text">18 квітів</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="flowerCount" value="24">
+                            <span class="radio-custom"></span><span class="radio-text">24 квітки</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="flowerCount" value="30" checked>
+                            <span class="radio-custom"></span><span class="radio-text">30 квітів</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h3 class="section-title">Звукові ефекти:</h3>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="soundToggle" value="on" checked>
+                            <span class="radio-custom"></span><span class="radio-text">Увімкнено</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="soundToggle" value="off">
+                            <span class="radio-custom"></span><span class="radio-text">Вимкнено</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h3 class="section-title">Порядок запитань:</h3>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="shuffleToggle" value="yes" checked>
+                            <span class="radio-custom"></span><span class="radio-text">Перемішати</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="shuffleToggle" value="no">
+                            <span class="radio-custom"></span><span class="radio-text">По порядку</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="settings-buttons">
+                    <button class="settings-apply-btn" id="applySettingsBtn">Застосувати</button>
+                    <button class="settings-cancel-btn" id="cancelSettingsBtn">Скасувати</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Victory Modal -->
+        <div class="results-modal" id="victoryModal">
+            <div class="results-content victory-content">
+                <div class="victory-characters">
+                    <img src="assets/BrovkoAndMurchyk.png" alt="Бровко та Мурчик" class="victory-img">
+                </div>
+                <h2 class="results-title">Чудова робота! 🎉</h2>
+                <p class="results-message">
+                    Ти успішно відповів на всі запитання та завершив цей навчальний рік!<br>
+                    Бровко та Мурчик бажають тобі неймовірних літніх канікул! ☀️🎒
+                </p>
+                <div class="results-buttons">
+                    <button class="results-new-game-btn" id="victoryNewGameBtn">Грати знову</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Canvas for Confetti -->
+        <canvas id="confettiCanvas" style="position: fixed; inset: 0; pointer-events: none; z-index: 99999; display: none;"></canvas>
+    </div>
+
+    <!-- Scripts -->
+    <script src="../shared/js/shared-logic.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
