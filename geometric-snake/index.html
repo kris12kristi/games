@@ -4,8 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Сердечна Математика - До Дня Обіймів</title>
-    <!-- Shared Styles -->
+    <title>Geometric Snake</title>
+    <!-- Shared Styles (Optional references if needed for consistency) -->
     <link rel="stylesheet" href="../shared/css/base.css">
     <link rel="stylesheet" href="../shared/css/header.css">
     <link rel="stylesheet" href="../shared/css/modals.css">
@@ -20,203 +20,144 @@
         <div class="header">
             <div class="header-left">
                 <button class="menu-btn" id="menuBtn" aria-label="Налаштування">
-                    <img src="../shared/assets/settings.svg" alt="Settings" class="settings-icon">
+                    <img src="../shared/assets/setting.png" alt="Settings" class="settings-icon">
                 </button>
-                <button class="menu-btn" id="fullscreenBtn" aria-label="Повний екран">
-                    <img src="../shared/assets/fullscreen.svg" alt="Fullscreen" class="fullscreen-icon">
-                </button>
-                <button class="menu-btn" id="headerMobileNewGameBtn" style="display: none;" aria-label="Нова гра">
+                <button class="menu-btn" id="fullscreenBtn" aria-label="Повний екран">⛶</button>
+                <button class="menu-btn" id="headerMobileNewGameBtn" aria-label="Нова гра" style="display: none;">
                     <img src="../shared/assets/new-game.png" alt="New Game" class="settings-icon">
                 </button>
                 <button class="new-game-btn" id="newGameBtn">Нова гра</button>
             </div>
             <div class="timer" id="timer" style="display: none;">
-                <span class="timer-prefix">Твій час: &nbsp;</span>
+                <span class="timer-prefix" id="timerPrefix">Твій час: &nbsp;</span>
                 <span id="timerValue">0:00</span>
             </div>
+            <div class="lives-container" id="livesContainer">
+                <!-- Hearts will be injected by JS -->
+            </div>
             <div class="score" id="score">
-                <div id="livesContainer" class="lives-container"></div>
                 <span id="headerCorrect">✓ 0</span>
-                <span id="headerIncorrect">✗ 0</span>
+                <span id="headerHighScore">🏆 0</span>
             </div>
         </div>
 
         <!-- Game Area -->
-        <div id="gameArea" class="game-area">
-            <!-- Decorative Character -->
+        <main class="game-area">
+            <!-- Decorative Character Left -->
             <div class="character-left">
                 <img src="assets/BrovkoAndMurchyk.png" alt="Бровко та Мурчик" id="characterImg">
             </div>
 
-            <div id="errorMessage" class="error-message-overlay"> Упс! </div>
+            <canvas id="gameCanvas"></canvas>
 
-            <div class="target-display">
-                <span id="targetValue">10</span>
-            </div>
-
-            <div class="heart-container">
-                <div class="heart-assembly-area">
-                    <div class="left-part-heart" id="leftPart">
-                        <span id="leftValue">4</span>
-                        <img src="assets/left-part-heart.png" alt="Left Heart">
-                    </div>
-                    <div class="right-part-placeholder" id="rightPlaceholder">
-                        <span id="rightValue" style="display: none;"></span>
-                        <img src="assets/placeholder-rigth-part-hearth.png" alt="Right Heart Placeholder">
-                    </div>
-                    <!-- Final reward heart (hidden by default) -->
-                    <div class="final-heart-overlay" id="finalHeart">
-                        <img src="assets/final-heart.png" alt="Final Heart">
-                    </div>
-                    <div id="equationDisplay" class="equation-display"></div>
+            <!-- Target Shape Right -->
+            <div class="character-right">
+                <div class="target-shape-indicator" id="targetIndicator">
+                    <span class="indicator-label">Знайди:</span>
+                    <canvas id="targetCanvas" width="120" height="120"></canvas>
                 </div>
             </div>
 
-            <div class="choices-and-chest-area">
-                <div class="main-choices-wrapper">
-                    <!-- Heart Tracker (3 hearts) -->
-                    <div class="heart-tracker" id="heartTracker">
-                        <div class="progress-heart" data-index="0"></div>
-                        <div class="progress-heart" data-index="1"></div>
-                        <div class="progress-heart" data-index="2"></div>
-                    </div>
-                    <div class="choices-container" id="choicesContainer">
-                        <!-- Choice hearts will be generated here -->
-                    </div>
+            <!-- Mobile Controls (Swipe hints or buttons) -->
+            <div class="controls-area">
+                <div class="control-btn" id="btnUp" title="Up">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M7 14l5-5 5 5z" />
+                    </svg>
                 </div>
-
-                <div class="chest-container" id="chestContainer">
-                    <!-- Key Tracker (5 keys) -->
-                    <div class="key-tracker" id="keyTracker">
-                        <div class="key-hint">Збирай ключики та дізнавайся факти про обійми!</div>
-                        <div class="key-columns-wrapper">
-                            <div class="key-column">
-                                <div class="progress-key" data-index="0"></div>
-                                <div class="progress-key" data-index="3"></div>
-                            </div>
-                            <div class="key-column">
-                                <div class="progress-key" data-index="1"></div>
-                                <div class="progress-key" data-index="4"></div>
-                            </div>
-                            <div class="key-column">
-                                <div class="progress-key" data-index="2"></div>
-                                <div class="progress-key" data-index="5"></div>
-                            </div>
-                        </div>
+                <div style="display: flex; gap: 20px;">
+                    <div class="control-btn" id="btnLeft" title="Left">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M14 7l-5 5 5 5z" />
+                        </svg>
                     </div>
-                    <img src="assets/chest-closed.png" alt="Closed Chest" class="chest-img" id="chestClosed">
-                    <img src="assets/chest-opened.png" alt="Opened Chest" class="chest-img" id="chestOpened"
-                        style="display: none;">
-                    <img src="assets/key.png" alt="Key" class="key-img" id="keyImage" style="display: none;">
+                    <div class="control-btn" id="btnDown" title="Down">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M7 10l5 5 5-5z" />
+                        </svg>
+                    </div>
+                    <div class="control-btn" id="btnRight" title="Right">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M10 7l5 5-5 5z" />
+                        </svg>
+                    </div>
                 </div>
             </div>
-        </div>
+        </main>
 
         <!-- Bottom Controls -->
         <div class="controls">
             <div class="logo-container">
                 <img src="../shared/assets/logo.png" alt="Logo" class="footer-logo">
             </div>
-            <div class="game-instructions">Склади сердечко, щоб отримати суму!</div>
+            <div class="game-instructions">Допоможи змійці з'їсти фігури!</div>
         </div>
 
         <!-- Start Overlay -->
-        <div class="start-overlay" id="startOverlay">
-            <div class="start-content">
-                <h1 class="start-title">💖 Сердечна Математика 💖</h1>
-                <p class="start-description">Допоможи сердечкам знайти свою половинку!</p>
-                <div class="move-hint">
-                    <img src="assets/hand-pointer.png" alt="Hand" class="hint-icon hand-hint">
-                    <img src="assets/mouse-pointer.png" alt="Mouse" class="hint-icon mouse-hint">
-                    <div class="move-text">Перетягуй половинку серця <br>до центрального сердечка</div>
-                </div>
-                <button class="start-btn" id="startBtn">Розпочати</button>
+        <div class="overlay show" id="startOverlay">
+            <div class="modal glass-panel">
+                <h1 class="modal-title">Geometric Snake</h1>
+                <p>Допоможи змійці з'їсти всі геометричні фігури!</p>
+                <button class="start-btn" id="startBtn">Почати Гру</button>
             </div>
         </div>
 
-        <!-- Results Modal -->
-        <div class="results-modal" id="resultsModal">
-            <div class="results-content">
-                <h2 class="results-title">Гра завершена! 🎉</h2>
-                <p class="results-message">Переглянь відео та додай <br>трішки тепла у своє серце!</p>
-                <div class="video-container">
-                    <iframe width="560" height="315" src="https://www.youtube.com/embed/JhrMspGEJoY?si=SXVWkwneGWP-80A8"
-                        title="YouTube video player" frameborder="0"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                </div>
-                <div class="results-buttons">
-                    <button class="results-new-game-btn" id="resultsNewGameBtn">Грати знову</button>
-                    <button class="results-settings-btn" id="resultsSettingsBtn">Налаштування</button>
-                </div>
+        <!-- Game Over Overlay -->
+        <div class="overlay" id="gameOverOverlay">
+            <div class="modal glass-panel">
+                <h2 class="modal-title">Гра Завершена</h2>
+                <p id="finalScoreDisplay">Ваш рахунок: 0</p>
+                <button class="restart-btn" id="restartBtn">Спробувати знову</button>
             </div>
         </div>
 
-        <!-- Fact Reward Modal -->
-        <div id="factModal" class="modal">
-            <div class="modal-content fact-modal-content">
-                <div class="fact-image-container">
-                    <img src="assets/fact1.png" alt="Цікавий факт" id="factImage">
-                </div>
-                <button id="closeFactBtn" class="apply-btn">Продовжити</button>
-            </div>
-        </div>
+        <!-- Settings Modal Overlay -->
+        <div class="overlay" id="settingsModal">
+            <div class="settings-modal" style="display: block;">
+                <div class="settings-content">
+                    <h2 class="settings-title">
+                        Налаштування гри
+                        <img src="../shared/assets/setting.png" alt="Settings" class="title-icon">
+                    </h2>
 
-        <!-- Settings Modal -->
-        <div class="settings-modal" id="settingsModal">
-            <div class="settings-content">
-                <h2 class="settings-title">
-                    Налаштування
-                    <img src="../shared/assets/setting.png" alt="Settings" class="title-icon">
-                </h2>
-                <div class="settings-section">
-                    <h3 class="section-title">Діапазон чисел (Сума):</h3>
-                    <div class="radio-group">
-                        <label class="radio-label">
-                            <input type="radio" name="range" value="10" checked>
-                            <span class="radio-custom"></span><span class="radio-text">До 10</span>
-                        </label>
-                        <label class="radio-label">
-                            <input type="radio" name="range" value="20">
-                            <span class="radio-custom"></span><span class="radio-text">До 20</span>
-                        </label>
-                        <div class="custom-range-container">
-                            <input type="radio" name="range" value="custom" id="rangeCustomRadio">
-                            <label class="radio-label" for="rangeCustomRadio">
-                                <span class="radio-custom"></span><span class="radio-text">Свій:</span>
+                    <div class="settings-section">
+                        <h3 class="section-title">Складність:</h3>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="difficulty" value="easy" id="levelEasy" checked>
+                                <span class="radio-custom"></span>
+                                <span class="radio-text">Легкий (Великий екран)</span>
                             </label>
-                            <input type="number" id="customRangeInput" class="custom-input" min="2" max="100" value="15"
-                                placeholder="15">
+                            <label class="radio-label">
+                                <input type="radio" name="difficulty" value="medium" id="levelMedium">
+                                <span class="radio-custom"></span>
+                                <span class="radio-text">Середній</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="difficulty" value="hard" id="levelHard">
+                                <span class="radio-custom"></span>
+                                <span class="radio-text">Складний (Швидко)</span>
+                            </label>
                         </div>
                     </div>
-                </div>
-                <div class="settings-section" style="display: none;">
-                    <h3 class="section-title">Таймер:</h3>
-                    <div class="radio-group">
-                        <label class="radio-label">
-                            <input type="radio" name="timer" value="60">
-                            <span class="radio-custom"></span><span class="radio-text">1 хв</span>
-                        </label>
-                        <label class="radio-label">
-                            <input type="radio" name="timer" value="120">
-                            <span class="radio-custom"></span><span class="radio-text">2 хв</span>
-                        </label>
-                        <label class="radio-label">
-                            <input type="radio" name="timer" value="unlimited" checked>
-                            <span class="radio-custom"></span><span class="radio-text">Без обмежень</span>
-                        </label>
+
+                    <div class="settings-buttons">
+                        <button class="settings-apply-btn" id="applySettingsBtn">Застосувати</button>
+                        <button class="settings-cancel-btn" id="cancelSettingsBtn">Скасувати</button>
                     </div>
                 </div>
-                <div class="settings-buttons">
-                    <button class="settings-apply-btn" id="applySettingsBtn">Застосувати</button>
-                    <button class="settings-cancel-btn" id="cancelSettingsBtn">Скасувати</button>
+            </div>
+            <!-- Motivational Overlay -->
+            <div class="overlay" id="motivationalOverlay">
+                <div class="modal glass-panel">
+                    <h2 class="modal-title" id="motivationalPhrase">Ти зможеш!</h2>
+                    <p>Не здавайся, спробуй ще раз!</p>
+                    <button class="start-btn" id="continueBtn">Продовжити</button>
                 </div>
             </div>
-        </div>
-    </div>
 
-    <script src="../shared/js/shared-logic.js"></script>
-    <script src="script.js"></script>
+            <script src="../shared/js/shared-logic.js"></script>
+            <script src="script.js"></script>
 </body>
 
 </html>
