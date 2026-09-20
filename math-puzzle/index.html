@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Математичний пазл з Бровком та Мурчиком</title>
+    <!-- Shared Styles -->
+    <link rel="stylesheet" href="../shared/css/base.css">
+    <link rel="stylesheet" href="../shared/css/header.css">
+    <link rel="stylesheet" href="../shared/css/modals.css">
+    <link rel="stylesheet" href="../shared/css/animations.css">
+    <!-- Game Specific Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="game-container">
+        <!-- Background Decor -->
+        <div class="bg-clouds">
+            <div class="cloud cloud-1"></div>
+            <div class="cloud cloud-2"></div>
+            <div class="cloud cloud-3"></div>
+        </div>
+        <div class="bg-butterflies">
+            <div class="butterfly butterfly-1">🦋</div>
+            <div class="butterfly butterfly-2">🦋</div>
+        </div>
+
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <button class="menu-btn" id="menuBtn" aria-label="Налаштування">
+                    <img src="../shared/assets/settings.svg" alt="Settings" class="settings-icon">
+                </button>
+                <button class="menu-btn" id="fullscreenBtn" aria-label="Повний екран">
+                    <img src="../shared/assets/fullscreen.svg" alt="Fullscreen" class="fullscreen-icon">
+                </button>
+                <button class="menu-btn" id="headerMobileNewGameBtn" style="display: none;" aria-label="Нова гра">
+                    <img src="../shared/assets/new-game.png" alt="New Game" class="settings-icon">
+                </button>
+                <button class="new-game-btn" id="newGameBtn">Нова гра</button>
+            </div>
+
+            <div class="progress-display">
+                <span class="progress-label">Відкрито пазлів:</span>
+                <span class="progress-value" id="progressValue">0 / 24</span>
+            </div>
+        </header>
+
+        <!-- Game Area -->
+        <main class="game-area">
+            <!-- Targets Row (Selectable Sums) -->
+            <div class="targets-outer-container">
+                <div class="targets-container" id="targetsContainer">
+                    <!-- Dynamic target number buttons will be generated here -->
+                </div>
+            </div>
+
+            <!-- Puzzle Board Container -->
+            <div class="puzzle-board-container">
+                <div class="puzzle-board-frame" id="puzzleBoardFrame">
+                    <!-- Background picture to reveal -->
+                    <div class="puzzle-background-image" id="puzzleBackgroundImage"></div>
+                    <!-- Overlapping Grid of Interactive SVGs -->
+                    <div class="puzzle-grid" id="puzzleGrid">
+                        <!-- Dynamic puzzle pieces will be generated here -->
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Bottom Controls -->
+        <div class="controls">
+            <div class="logo-container">
+                <img src="../shared/assets/logo.png" alt="Logo" class="footer-logo">
+            </div>
+            <div class="game-instructions">Обери число вгорі, а потім знайди його вирази на пазлах!</div>
+        </div>
+
+        <!-- Mascot characters floating on the side (visible on larger screens) -->
+        <div class="mascot mascot-left float-anim">
+            <img src="assets/dog.png" alt="Бровко">
+        </div>
+        <div class="mascot mascot-right float-anim">
+            <img src="assets/cat.png" alt="Мурчик">
+        </div>
+
+
+        <!-- Settings Modal -->
+        <div class="settings-modal" id="settingsModal">
+            <div class="settings-content">
+                <h2 class="settings-title">
+                    Налаштування гри
+                    <img src="../shared/assets/setting.png" alt="Settings" class="title-icon">
+                </h2>
+
+                <div class="settings-section">
+                    <h3 class="section-title">Математична складність:</h3>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="mathDifficulty" value="easy" checked>
+                            <span class="radio-custom"></span><span class="radio-text">До 10 (+ та -)</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="mathDifficulty" value="medium">
+                            <span class="radio-custom"></span><span class="radio-text">До 20 (+ та -)</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="mathDifficulty" value="hard">
+                            <span class="radio-custom"></span><span class="radio-text">До 50 (всі дії)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h3 class="section-title">Кількість частинок (сітка):</h3>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="gridSize" value="12">
+                            <span class="radio-custom"></span><span class="radio-text">12 деталей (4х3)</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="gridSize" value="24" checked>
+                            <span class="radio-custom"></span><span class="radio-text">24 деталі (6х4)</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="gridSize" value="40">
+                            <span class="radio-custom"></span><span class="radio-text">40 деталей (8х5)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h3 class="section-title">Звукові ефекти:</h3>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="soundToggle" value="on" checked>
+                            <span class="radio-custom"></span><span class="radio-text">Увімкнено</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="soundToggle" value="off">
+                            <span class="radio-custom"></span><span class="radio-text">Вимкнено</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="settings-buttons">
+                    <button class="settings-apply-btn" id="applySettingsBtn">Застосувати</button>
+                    <button class="settings-cancel-btn" id="cancelSettingsBtn">Скасувати</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Victory Modal -->
+        <div class="results-modal" id="victoryModal">
+            <div class="results-content victory-content">
+                <div class="victory-characters">
+                    <img src="assets/BrovkoAndMurchyk.png" alt="Бровко та Мурчик" id="victoryImg" class="victory-img">
+                </div>
+                <h2 class="results-title">Супер! Чудова робота! 🎉</h2>
+                <p class="results-message" id="victoryMessage">
+                    Ти успішно розв'язав усі математичні вирази та відкрив весь малюнок!<br>
+                    Бровко та Мурчик пишаються твоїми успіхами! 🐾🐶🐱
+                </p>
+                <div class="results-buttons">
+                    <button class="results-new-game-btn" id="victoryNewGameBtn">Грати знову</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Canvas for Confetti -->
+        <canvas id="confettiCanvas"
+            style="position: fixed; inset: 0; pointer-events: none; z-index: 99999; display: none;"></canvas>
+    </div>
+
+    <!-- Scripts -->
+    <script src="../shared/js/shared-logic.js"></script>
+    <script src="../shared/js/game-engine.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

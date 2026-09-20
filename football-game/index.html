@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Футбол з Бровком та Мурчиком — Спортивна Математика</title>
+    <!-- Shared Styles -->
+    <link rel="stylesheet" href="../shared/css/base.css">
+    <link rel="stylesheet" href="../shared/css/header.css">
+    <link rel="stylesheet" href="../shared/css/modals.css">
+    <link rel="stylesheet" href="../shared/css/animations.css">
+    <!-- Game Specific Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="game-container">
+        <!-- Stadium Background -->
+        <div class="stadium-bg"></div>
+
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <button class="menu-btn" id="menuBtn" aria-label="Налаштування">
+                    <img src="../shared/assets/settings.svg" alt="Settings" class="settings-icon">
+                </button>
+                <button class="menu-btn" id="fullscreenBtn" aria-label="Повний екран">
+                    <img src="../shared/assets/fullscreen.svg" alt="Fullscreen" class="fullscreen-icon">
+                </button>
+                <button class="new-game-btn" id="newGameBtn">Нова гра</button>
+            </div>
+
+            <!-- Score, Timer and Misses Indicators -->
+            <div class="scoreboard-container">
+                <!-- Countdown Timer Card -->
+                <div class="timer-card" id="timerCard" title="Зворотний таймер">
+                    <span class="timer-icon">⏱️</span>
+                    <span class="timer-value" id="timerValue">03:00</span>
+                </div>
+
+                <!-- Single Mode Score -->
+                <div class="score-card single-score" id="singleScoreCard">
+                    <img src="B.png" alt="Персонаж" class="score-avatar-img" id="singleScoreAvatar">
+                    <span class="score-label">Голи:</span>
+                    <span class="score-value" id="goalsValue">0</span>
+                </div>
+
+                <!-- Competitive Mode Score -->
+                <div class="score-card vs-score" id="vsScoreCard" style="display: none;">
+                    <div class="player-score" id="brovkoScoreBox">
+                        <img src="B.png" alt="Бровко" class="score-avatar-img">
+                        <span class="player-name">Бровко:</span>
+                        <span class="score-value" id="brovkoGoals">0</span>
+                    </div>
+                    <div class="score-divider">:</div>
+                    <div class="player-score" id="murchykScoreBox">
+                        <span class="score-value" id="murchykGoals">0</span>
+                        <span class="player-name">Мурчик</span>
+                        <img src="M.png" alt="Мурчик" class="score-avatar-img">
+                    </div>
+                </div>
+
+                <!-- Misses Counter (5 attempts) -->
+                <div class="misses-card" id="missesCard" title="Промахи (максимум 5)">
+                    <span class="misses-label">Спроби:</span>
+                    <div class="miss-balls-container" id="missBallsContainer">
+                        <span class="miss-ball active" data-index="0">⚽</span>
+                        <span class="miss-ball active" data-index="1">⚽</span>
+                        <span class="miss-ball active" data-index="2">⚽</span>
+                        <span class="miss-ball active" data-index="3">⚽</span>
+                        <span class="miss-ball active" data-index="4">⚽</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Football Pitch Game Area -->
+        <main class="game-area">
+            <!-- Turn Indicator Banner (for Competitive Mode) -->
+            <div class="turn-banner" id="turnBanner" style="display: none;">
+                <span id="turnText">Зараз б'є Бровко! 🐶</span>
+            </div>
+
+            <!-- Goal & Math Equation Display Area -->
+            <div class="field-center-stage">
+                <!-- Football Goal Container -->
+                <div class="goal-container" id="goalContainer">
+                    <img src="vorota.png" alt="Ворота" class="goal-image">
+
+                    <!-- Math Equation Board mounted on Goal -->
+                    <div class="equation-board" id="equationBoard">
+                        <span class="equation-text" id="equationText">5 + 3 = ?</span>
+                    </div>
+
+                    <!-- Overlay Result Banners (Gol & Miss) -->
+                    <img src="Gol.png" alt="ГОЛ!" class="result-banner gol-banner" id="golBanner">
+                    <img src="Miss.png" alt="ПРОМАХ!" class="result-banner miss-banner" id="missBanner">
+                </div>
+
+                <!-- Mascot Characters on Field -->
+                <div class="character-wrapper brovko-wrapper" id="brovkoWrapper">
+                    <img src="Brovko.png" alt="Бровко" class="character-img" id="brovkoImg">
+                    <div class="character-badge">Бровко</div>
+                </div>
+                <div class="character-wrapper murchyk-wrapper" id="murchykWrapper">
+                    <img src="Murchyk.png" alt="Мурчик" class="character-img" id="murchykImg">
+                    <div class="character-badge">Мурчик</div>
+                </div>
+            </div>
+
+            <!-- Football Balls Row (Choices) -->
+            <div class="balls-row-container">
+                <div class="balls-row" id="ballsRow">
+                    <div class="ball-item" data-ball-index="0" id="ball0">
+                        <div class="ball-img-wrapper">
+                            <img src="ball.png" alt="М'яч" class="ball-img">
+                            <span class="ball-number" id="ballNum0">8</span>
+                        </div>
+                    </div>
+                    <div class="ball-item" data-ball-index="1" id="ball1">
+                        <div class="ball-img-wrapper">
+                            <img src="ball.png" alt="М'яч" class="ball-img">
+                            <span class="ball-number" id="ballNum1">6</span>
+                        </div>
+                    </div>
+                    <div class="ball-item" data-ball-index="2" id="ball2">
+                        <div class="ball-img-wrapper">
+                            <img src="ball.png" alt="М'яч" class="ball-img">
+                            <span class="ball-number" id="ballNum2">10</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Bottom Controls & Instructions -->
+        <footer class="controls">
+            <div class="logo-container">
+                <img src="../shared/assets/logo.png" alt="Logo" class="footer-logo">
+            </div>
+            <div class="game-instructions" id="gameInstructions">
+                Розв'яжи приклад на воротах та натисни на м'яч з правильною відповіддю!
+            </div>
+        </footer>
+
+        <!-- Start / Mode Select Modal -->
+        <div class="settings-modal show" id="modeSelectModal">
+            <div class="settings-content mode-select-content">
+                <h2 class="settings-title">
+                    Обери режим гри ⚽
+                </h2>
+
+                <div class="mode-options-grid">
+                    <!-- Option 1: Single Player -->
+                    <div class="mode-card active" id="singleModeCard">
+                        <div class="mode-card-header">
+                            <span class="mode-icon">👤</span>
+                            <h3>Одиночна гра</h3>
+                        </div>
+                        <p>Грай за Бровка або Мурчика та тренуй меткість!</p>
+
+                        <div class="hero-selection">
+                            <label class="hero-radio">
+                                <input type="radio" name="singleHero" value="Brovko" checked>
+                                <span class="hero-chip"><img src="B.png" alt="B" class="chip-avatar-img"> Бровко</span>
+                            </label>
+                            <label class="hero-radio">
+                                <input type="radio" name="singleHero" value="Murchyk">
+                                <span class="hero-chip"><img src="M.png" alt="M" class="chip-avatar-img"> Мурчик</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Option 2: Competitive Player vs Player -->
+                    <div class="mode-card" id="vsModeCard">
+                        <div class="mode-card-header">
+                            <span class="mode-icon">⚔️</span>
+                            <h3>Змагальний режим</h3>
+                        </div>
+                        <p>Бровко та Мурчик б'ють у ворота по черзі!</p>
+                    </div>
+                </div>
+
+                <!-- Math Difficulty -->
+                <div class="settings-section" style="margin-top: 18px;">
+                    <h3 class="section-title">Складність прикладів:</h3>
+                    <div class="difficulty-select-container">
+                        <!-- Рядок 1: Додати та відняти -->
+                        <div class="diff-row diff-row-4">
+                            <label class="diff-card">
+                                <input type="radio" name="startDifficulty" value="easy10" checked>
+                                <div class="diff-card-content">
+                                    <span class="diff-title">До 10</span>
+                                    <span class="diff-sub">(+ та -)</span>
+                                </div>
+                            </label>
+                            <label class="diff-card">
+                                <input type="radio" name="startDifficulty" value="easy20">
+                                <div class="diff-card-content">
+                                    <span class="diff-title">До 20</span>
+                                    <span class="diff-sub">(+ та -)</span>
+                                </div>
+                            </label>
+                            <label class="diff-card">
+                                <input type="radio" name="startDifficulty" value="easy100">
+                                <div class="diff-card-content">
+                                    <span class="diff-title">До 100</span>
+                                    <span class="diff-sub">(+ та -)</span>
+                                </div>
+                            </label>
+                            <label class="diff-card">
+                                <input type="radio" name="startDifficulty" value="easy1000">
+                                <div class="diff-card-content">
+                                    <span class="diff-title">До 1000</span>
+                                    <span class="diff-sub">(+ та -)</span>
+                                </div>
+                            </label>
+                        </div>
+
+                        <!-- Рядок 2: Табличне множення та ділення -->
+                        <div class="diff-row diff-row-2">
+                            <label class="diff-card">
+                                <input type="radio" name="startDifficulty" value="multTable">
+                                <div class="diff-card-content">
+                                    <span class="diff-title">Табличне множення</span>
+                                    <span class="diff-sub">(× таблиця)</span>
+                                </div>
+                            </label>
+                            <label class="diff-card">
+                                <input type="radio" name="startDifficulty" value="multDivTable">
+                                <div class="diff-card-content">
+                                    <span class="diff-title">Табличне множення та ділення</span>
+                                    <span class="diff-sub">(× та ÷)</span>
+                                </div>
+                            </label>
+                        </div>
+
+                        <!-- Рядок 3: Всі 4 дії -->
+                        <div class="diff-row diff-row-2">
+                            <label class="diff-card">
+                                <input type="radio" name="startDifficulty" value="all100">
+                                <div class="diff-card-content">
+                                    <span class="diff-title">До 100</span>
+                                    <span class="diff-sub">(всі 4 дії)</span>
+                                </div>
+                            </label>
+                            <label class="diff-card">
+                                <input type="radio" name="startDifficulty" value="all1000">
+                                <div class="diff-card-content">
+                                    <span class="diff-title">До 1000</span>
+                                    <span class="diff-sub">(всі 4 дії)</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Timer Settings -->
+                <div class="settings-section" style="margin-top: 15px;">
+                    <h3 class="section-title">Таймер гри:</h3>
+                    <div class="timer-select-group">
+                        <label class="timer-card-option">
+                            <input type="radio" name="startTimerMinutes" value="3" checked>
+                            <div class="timer-option-content">
+                                <span class="timer-option-title">3 хв ⏱️</span>
+                            </div>
+                        </label>
+                        <label class="timer-card-option">
+                            <input type="radio" name="startTimerMinutes" value="5">
+                            <div class="timer-option-content">
+                                <span class="timer-option-title">5 хв ⏱️</span>
+                            </div>
+                        </label>
+                        <label class="timer-card-option">
+                            <input type="radio" name="startTimerMinutes" value="10">
+                            <div class="timer-option-content">
+                                <span class="timer-option-title">10 хв ⏱️</span>
+                            </div>
+                        </label>
+                        <label class="timer-card-option">
+                            <input type="radio" name="startTimerMinutes" value="0">
+                            <div class="timer-option-content">
+                                <span class="timer-option-title">Без таймера</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="settings-buttons">
+                    <button class="settings-apply-btn" id="startGameBtn">РОЗПОЧАТИ МАТЧ! 🚀</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Modal -->
+        <div class="settings-modal" id="settingsModal">
+            <div class="settings-content">
+                <h2 class="settings-title">
+                    Налаштування гри
+                    <img src="../shared/assets/setting.png" alt="Settings" class="title-icon">
+                </h2>
+
+                <div class="settings-section">
+                    <h3 class="section-title">Режим гри:</h3>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="gameMode" value="single" checked>
+                            <span class="radio-custom"></span><span class="radio-text">Одиночна гра</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="gameMode" value="vs">
+                            <span class="radio-custom"></span><span class="radio-text">Змагальний (Бровко vs Мурчик)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="settings-section" id="heroSettingsSection">
+                    <h3 class="section-title">Персонаж (для одиночної гри):</h3>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="settingsHero" value="Brovko" checked>
+                            <span class="radio-custom"></span><span class="radio-text"><img src="B.png" alt="Бровко" class="chip-avatar-img"> Бровко</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="settingsHero" value="Murchyk">
+                            <span class="radio-custom"></span><span class="radio-text"><img src="M.png" alt="Мурчик" class="chip-avatar-img"> Мурчик</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h3 class="section-title">Складність прикладів:</h3>
+                    <div class="difficulty-select-container">
+                        <!-- Рядок 1: Додати та відняти -->
+                        <div class="diff-row diff-row-4">
+                            <label class="diff-card">
+                                <input type="radio" name="mathDifficulty" value="easy10" checked>
+                                <div class="diff-card-content">
+                                    <span class="diff-title">До 10</span>
+                                    <span class="diff-sub">(+ та -)</span>
+                                </div>
+                            </label>
+                            <label class="diff-card">
+                                <input type="radio" name="mathDifficulty" value="easy20">
+                                <div class="diff-card-content">
+                                    <span class="diff-title">До 20</span>
+                                    <span class="diff-sub">(+ та -)</span>
+                                </div>
+                            </label>
+                            <label class="diff-card">
+                                <input type="radio" name="mathDifficulty" value="easy100">
+                                <div class="diff-card-content">
+                                    <span class="diff-title">До 100</span>
+                                    <span class="diff-sub">(+ та -)</span>
+                                </div>
+                            </label>
+                            <label class="diff-card">
+                                <input type="radio" name="mathDifficulty" value="easy1000">
+                                <div class="diff-card-content">
+                                    <span class="diff-title">До 1000</span>
+                                    <span class="diff-sub">(+ та -)</span>
+                                </div>
+                            </label>
+                        </div>
+
+                        <!-- Рядок 2: Табличне множення та ділення -->
+                        <div class="diff-row diff-row-2">
+                            <label class="diff-card">
+                                <input type="radio" name="mathDifficulty" value="multTable">
+                                <div class="diff-card-content">
+                                    <span class="diff-title">Табличне множення</span>
+                                    <span class="diff-sub">(× таблиця)</span>
+                                </div>
+                            </label>
+                            <label class="diff-card">
+                                <input type="radio" name="mathDifficulty" value="multDivTable">
+                                <div class="diff-card-content">
+                                    <span class="diff-title">Табличне множення та ділення</span>
+                                    <span class="diff-sub">(× та ÷)</span>
+                                </div>
+                            </label>
+                        </div>
+
+                        <!-- Рядок 3: Всі 4 дії -->
+                        <div class="diff-row diff-row-2">
+                            <label class="diff-card">
+                                <input type="radio" name="mathDifficulty" value="all100">
+                                <div class="diff-card-content">
+                                    <span class="diff-title">До 100</span>
+                                    <span class="diff-sub">(всі 4 дії)</span>
+                                </div>
+                            </label>
+                            <label class="diff-card">
+                                <input type="radio" name="mathDifficulty" value="all1000">
+                                <div class="diff-card-content">
+                                    <span class="diff-title">До 1000</span>
+                                    <span class="diff-sub">(всі 4 дії)</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h3 class="section-title">Таймер гри:</h3>
+                    <div class="timer-select-group">
+                        <label class="timer-card-option">
+                            <input type="radio" name="timerMinutes" value="3" checked>
+                            <div class="timer-option-content">
+                                <span class="timer-option-title">3 хв ⏱️</span>
+                            </div>
+                        </label>
+                        <label class="timer-card-option">
+                            <input type="radio" name="timerMinutes" value="5">
+                            <div class="timer-option-content">
+                                <span class="timer-option-title">5 хв ⏱️</span>
+                            </div>
+                        </label>
+                        <label class="timer-card-option">
+                            <input type="radio" name="timerMinutes" value="10">
+                            <div class="timer-option-content">
+                                <span class="timer-option-title">10 хв ⏱️</span>
+                            </div>
+                        </label>
+                        <label class="timer-card-option">
+                            <input type="radio" name="timerMinutes" value="0">
+                            <div class="timer-option-content">
+                                <span class="timer-option-title">Без таймера</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h3 class="section-title">Звукові ефекти:</h3>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="soundToggle" value="on" checked>
+                            <span class="radio-custom"></span><span class="radio-text">Увімкнено</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="soundToggle" value="off">
+                            <span class="radio-custom"></span><span class="radio-text">Вимкнено</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="settings-buttons">
+                    <button class="settings-apply-btn" id="applySettingsBtn">Застосувати</button>
+                    <button class="settings-cancel-btn" id="cancelSettingsBtn">Скасувати</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Victory Modal (Text & Score Card) -->
+        <div class="results-modal" id="victoryModal">
+            <div class="results-content victory-content">
+                <h2 class="results-title" id="victoryTitle">Чудова гра! 🏆⚽</h2>
+                <div class="modal-result-card" id="victoryResultCard">
+                    <!-- Populated dynamically in script.js -->
+                </div>
+                <p class="results-message" id="victoryMessage">
+                    Вітаємо з чудовою грою! Бровко та Мурчик пишаються твоїми успіхами! 🐾
+                </p>
+                <div class="results-buttons">
+                    <button class="results-new-game-btn" id="victoryNewGameBtn">ЗІГРАТИ ЗНОВУ 🚀</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Over Modal (Text & Score Card) -->
+        <div class="results-modal" id="gameOverModal">
+            <div class="results-content gameover-content">
+                <h2 class="results-title" id="gameOverTitle" style="color: #ff4757;">Гра закінчилась! ⚽❌</h2>
+                <div class="modal-result-card" id="gameOverResultCard">
+                    <!-- Populated dynamically in script.js -->
+                </div>
+                <p class="results-message" id="gameOverMessage">
+                    Не засмучуйтесь! Спробуйте ще раз! 💪
+                </p>
+                <div class="results-buttons">
+                    <button class="results-new-game-btn" id="gameOverNewGameBtn">СПРОБУВАТИ ЩЕ РАЗ 🚀</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Canvas for Confetti -->
+        <canvas id="confettiCanvas"
+            style="position: fixed; inset: 0; pointer-events: none; z-index: 99999; display: none;"></canvas>
+    </div>
+
+    <!-- Scripts -->
+    <script src="../shared/js/shared-logic.js"></script>
+    <script src="../shared/js/game-engine.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
