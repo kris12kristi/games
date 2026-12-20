@@ -1,0 +1,631 @@
+/* ==========================================================================
+   zvykuibykvy - Звуки і букви (Ukrainian Educational Phonetics Game)
+   Updated layout: Header & Footer template alignment + Centered Workspace
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap');
+
+:root {
+    --primary-blue: #1e6acb;
+    --primary-red: #e63946;
+    --accent-orange: #ff7043;
+    --accent-yellow: #ffca28;
+    --accent-green: #228b22;
+    --bg-card: #ffffff;
+    --bg-task-card: #fff9ed;
+    --border-task: #f3b04c;
+    --text-dark: #2c3e50;
+    --font-family: 'Nunito', "Comic Sans MS", system-ui, -apple-system, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: var(--font-family);
+    background: #5d9cec url('background.png') no-repeat center center fixed;
+    background-size: cover;
+    color: var(--text-dark);
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.game-container {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    padding: 0;
+}
+
+/* ==========================================================================
+   Header Bar (Integrated with Shared Template)
+   ========================================================================== */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 12px 24px;
+    position: relative;
+    z-index: 10;
+}
+
+/* Wooden Title Sign Board */
+.wooden-board-container {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
+}
+
+.wooden-board {
+    pointer-events: auto;
+    background: linear-gradient(180deg, #b8860b 0%, #8b5a2b 15%, #6d4c41 85%, #4e342e 100%);
+    border: 4px solid #3e2723;
+    border-radius: 26px;
+    padding: 6px 32px;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.3), inset 0 2px 4px rgba(255,255,255,0.4);
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Hanging ropes effect */
+.wooden-board::before, .wooden-board::after {
+    content: '';
+    position: absolute;
+    top: -14px;
+    width: 6px;
+    height: 16px;
+    background: #5d4037;
+    border-radius: 4px;
+}
+.wooden-board::before { left: 36px; }
+.wooden-board::after { right: 36px; }
+
+.title-text {
+    font-size: 28px;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    letter-spacing: 0.5px;
+}
+
+.word-red {
+    color: #ff3333;
+    text-shadow: 2px 2px 0px #ffffff, 3px 3px 0px #b71c1c;
+}
+
+.word-blue {
+    color: #1976d2;
+    text-shadow: 2px 2px 0px #ffffff, 3px 3px 0px #0d47a1;
+}
+
+.letter-i-badge {
+    background: #2e7d32;
+    color: #ffffff;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: 900;
+    border: 2px solid #ffffff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.paw-icon {
+    font-size: 20px;
+}
+
+/* ==========================================================================
+   Main Game Field — Centered Workspace over Classroom Desk
+   ========================================================================== */
+.game-area {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 10px 20px;
+    position: relative;
+    z-index: 5;
+}
+
+/* Center Game Box (Centered horizontally & vertically) */
+.center-game-box {
+    width: 100%;
+    max-width: 860px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin: 0 auto;
+}
+
+/* Task Instruction Banner Box */
+.task-card {
+    background: var(--bg-task-card);
+    border: 3.5px solid var(--border-task);
+    border-radius: 24px;
+    padding: 14px 24px;
+    width: 100%;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.12), inset 0 2px 0 #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    text-align: center;
+}
+
+.task-instruction {
+    font-size: 22px;
+    font-weight: 900;
+    color: #1565c0;
+    line-height: 1.35;
+}
+
+.speaker-btn {
+    background: #ffb74d;
+    color: #5d4037;
+    border: 2px solid #ffffff;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 4px 0 #f57c00;
+    transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.speaker-btn:hover {
+    transform: scale(1.1);
+    background: #ffa726;
+}
+
+.speaker-btn:active {
+    transform: scale(0.95);
+}
+
+.speaker-btn.speaking {
+    animation: pulse-ring 1.2s infinite;
+    background: #ff7043;
+    color: #ffffff;
+}
+
+@keyframes pulse-ring {
+    0% { box-shadow: 0 0 0 0 rgba(255, 112, 67, 0.6); }
+    70% { box-shadow: 0 0 0 14px rgba(255, 112, 67, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 112, 67, 0); }
+}
+
+/* Cards Grid Container */
+.cards-grid {
+    display: grid;
+    gap: 14px;
+    width: 100%;
+    justify-content: center;
+}
+
+.grid-cols-4 { grid-template-columns: repeat(4, 1fr); }
+.grid-cols-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-cols-2 { grid-template-columns: repeat(2, 1fr); }
+
+/* Tile Cards */
+.tile-card {
+    background: #ffffff;
+    border-radius: 22px;
+    padding: 16px 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 86px;
+    cursor: pointer;
+    box-shadow: 0 6px 0 #cfd8dc, 0 10px 14px rgba(0,0,0,0.1);
+    border: 3.5px solid #ffffff;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.tile-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 0 #cfd8dc, 0 14px 18px rgba(0,0,0,0.14);
+}
+
+.tile-card:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #cfd8dc;
+}
+
+.tile-text {
+    font-size: 32px;
+    font-weight: 900;
+    color: #2e7d32; /* Deep rich green like original school desk tiles */
+    letter-spacing: 1px;
+    text-align: center;
+}
+
+.tile-note {
+    font-size: 13px;
+    font-weight: 800;
+    color: #555;
+    margin-top: 4px;
+    text-align: center;
+}
+
+/* Card Selection States */
+.tile-card.selected {
+    border-color: #ff9800;
+    background: #fff8e1;
+    box-shadow: 0 6px 0 #f57c00, 0 0 16px rgba(255, 152, 0, 0.4);
+    transform: translateY(-2px);
+}
+
+.tile-card.correct {
+    border-color: #4caf50 !important;
+    background: #e8f5e9 !important;
+    box-shadow: 0 6px 0 #2e7d32 !important;
+    animation: bounce-happy 0.4s ease;
+}
+
+.tile-card.wrong {
+    border-color: #ef5350 !important;
+    background: #ffebee !important;
+    box-shadow: 0 6px 0 #c62828 !important;
+    animation: shake-error 0.4s ease;
+}
+
+@keyframes bounce-happy {
+    0%, 100% { transform: translateY(-2px); }
+    50% { transform: translateY(-12px) scale(1.05); }
+}
+
+@keyframes shake-error {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-8px); }
+    40%, 80% { transform: translateX(8px); }
+}
+
+/* ==========================================================================
+   Footer Controls (Integrated with Shared Template)
+   ========================================================================== */
+.controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 12px 24px;
+    background: rgba(255, 255, 255, 0.95);
+    border-top: 4px solid #4A4A8C;
+    border-radius: 24px 24px 0 0;
+    box-shadow: 0 -4px 16px rgba(0,0,0,0.12);
+    z-index: 10;
+}
+
+.logo-container .footer-logo {
+    max-height: 46px;
+    width: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.15));
+}
+
+.progress-container {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.progress-dots {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.progress-dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 3px solid #90caf9;
+    background: transparent;
+    transition: all 0.3s ease;
+}
+
+.progress-dot.active {
+    background: #ff7043;
+    border-color: #f57c00;
+    transform: scale(1.3);
+}
+
+.progress-dot.completed {
+    background: #66bb6a;
+    border-color: #2e7d32;
+}
+
+.step-counter {
+    font-size: 22px;
+    font-weight: 900;
+    color: #4A4A8C;
+    min-width: 50px;
+    text-align: center;
+}
+
+/* ==========================================================================
+   Modals Styling (Integrated with Shared Modals)
+   ========================================================================== */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(5px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    padding: 20px;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal-card {
+    background: radial-gradient(circle, #ffffff 0%, #fff9c4 100%);
+    border: 6px solid #4a4a8c;
+    border-radius: 28px;
+    padding: 28px;
+    max-width: 720px;
+    width: 100%;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    position: relative;
+    transform: scale(0.9);
+    transition: transform 0.3s ease;
+    max-height: 88vh;
+    overflow-y: auto;
+}
+
+.modal-overlay.active .modal-card {
+    transform: scale(1);
+}
+
+.close-btn {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: #ef5350;
+    color: #ffffff;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    font-size: 20px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #c62828;
+}
+
+.modal-title {
+    font-size: 28px;
+    font-weight: 900;
+    color: #4a4a8c;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* Levels Grid */
+.levels-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+}
+
+.level-card {
+    background: #ffffff;
+    border: 3px solid #4a4a8c;
+    border-radius: 20px;
+    padding: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 0 #4a4a8c;
+}
+
+.level-card:hover {
+    background: #e3f2fd;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 #4a4a8c;
+}
+
+.level-icon {
+    font-size: 32px;
+    background: #fff9c4;
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.level-info {
+    flex: 1;
+}
+
+.level-subtitle {
+    font-size: 13px;
+    color: #78909c;
+    font-weight: 700;
+}
+
+.level-name {
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--text-dark);
+}
+
+/* Alphabet Explorer Grid */
+.alphabet-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(50px, 1fr));
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.alpha-btn {
+    background: #ffffff;
+    border: 3px solid #4a4a8c;
+    border-radius: 12px;
+    padding: 10px 4px;
+    font-size: 20px;
+    font-weight: 900;
+    color: #4a4a8c;
+    cursor: pointer;
+    box-shadow: 0 3px 0 #4a4a8c;
+    transition: all 0.15s ease;
+}
+
+.alpha-btn:hover {
+    background: #e3f2fd;
+    transform: translateY(-2px);
+}
+
+.alpha-btn.active {
+    background: #ff9800;
+    color: #ffffff;
+    border-color: #e65100;
+    box-shadow: 0 3px 0 #e65100;
+}
+
+.letter-detail-box {
+    background: #ffffff;
+    border: 3px solid #4a4a8c;
+    border-radius: 20px;
+    padding: 18px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.detail-big-letter {
+    font-size: 60px;
+    font-weight: 900;
+    color: var(--primary-red);
+    line-height: 1;
+}
+
+.detail-info {
+    flex: 1;
+}
+
+.detail-sound {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--primary-blue);
+}
+
+.detail-desc {
+    font-size: 15px;
+    color: #424242;
+    margin-top: 4px;
+    font-weight: 700;
+}
+
+.detail-example {
+    font-size: 16px;
+    font-weight: 800;
+    color: #2e7d32;
+    margin-top: 6px;
+}
+
+/* Victory Box */
+.victory-box {
+    text-align: center;
+    padding: 10px;
+}
+
+.stars-row {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin: 16px 0;
+}
+
+.star {
+    font-size: 50px;
+    color: #cfd8dc;
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.star.active {
+    color: var(--accent-yellow);
+    filter: drop-shadow(0 4px 8px rgba(255, 193, 7, 0.5));
+    animation: star-pop 0.5s ease forwards;
+}
+
+@keyframes star-pop {
+    0% { transform: scale(0); }
+    70% { transform: scale(1.3); }
+    100% { transform: scale(1); }
+}
+
+.victory-message {
+    font-size: 22px;
+    font-weight: 800;
+    color: #2e7d32;
+    margin-bottom: 20px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 900px) {
+    .wooden-board-container {
+        position: relative;
+        left: auto;
+        transform: none;
+    }
+    .wooden-board {
+        padding: 4px 18px;
+    }
+    .title-text {
+        font-size: 22px;
+    }
+    .task-instruction {
+        font-size: 18px;
+    }
+    .tile-text {
+        font-size: 26px;
+    }
+    .grid-cols-4 {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Звуки і букви — Навчальна гра з української мови</title>
+    <meta name="description" content="Інтерактивна навчальна гра 'Звуки і букви' для дітей з Бровком та Мурчиком. Голосні, приголосні, Ї, Щ, Ь, Я, Ю, Є та звуковий аналіз слів з озвученням.">
+    
+    <!-- Shared Styles -->
+    <link rel="stylesheet" href="../shared/css/base.css">
+    <link rel="stylesheet" href="../shared/css/header.css">
+    <link rel="stylesheet" href="../shared/css/modals.css">
+    <link rel="stylesheet" href="../shared/css/animations.css">
+    
+    <!-- Game Specific Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="game-container">
+
+        <!-- Header matching football game template -->
+        <header class="header">
+            <div class="header-left">
+                <button class="menu-btn" id="homeBtn" aria-label="На головну" title="На головну" onclick="window.location.href='../'">
+                    <img src="../shared/assets/settings.svg" alt="Головна" class="settings-icon">
+                </button>
+                <button class="menu-btn" id="fullscreenBtn" aria-label="Повний екран" title="Повний екран" onclick="window.SharedLogic ? window.SharedLogic.toggleFullscreen() : null">
+                    <img src="../shared/assets/fullscreen.svg" alt="Fullscreen" class="fullscreen-icon">
+                </button>
+                <button class="new-game-btn" id="newGameBtn">Нова гра</button>
+            </div>
+
+            <!-- Wooden Board Title Sign -->
+            <div class="wooden-board-container">
+                <div class="wooden-board">
+                    <h1 class="title-text">
+                        <span class="word-red">Букви</span>
+                        <span class="letter-i-badge">і</span>
+                        <span class="word-blue">звуки</span>
+                        <span class="paw-icon">🐾</span>
+                    </h1>
+                </div>
+            </div>
+
+            <!-- Header Right Menu -->
+            <div class="header-right" style="display: flex; gap: 10px; align-items: center;">
+                <button class="menu-btn" id="levelsBtn" title="Вибір рівнів" style="font-size: 26px;">🏆</button>
+                <button class="menu-btn" id="alphabetBtn" title="Довідкова абетка" style="font-size: 26px;">📚</button>
+                <button class="menu-btn" id="muteBtn" title="Звук" style="font-size: 26px;">🔊</button>
+            </div>
+        </header>
+
+        <!-- Main Game Working Area (Centered on screen over classroom desk) -->
+        <main class="game-area">
+            <div class="center-game-box">
+                <!-- Task Instruction Banner Card -->
+                <div class="task-card">
+                    <span id="task-instruction" class="task-instruction">Завантаження завдання...</span>
+                    <button id="speaker-btn" class="speaker-btn" title="Прослухати інструкцію">🔊</button>
+                </div>
+
+                <!-- Interactive Cards Grid -->
+                <div id="cards-grid" class="cards-grid grid-cols-4">
+                    <!-- Cards dynamically rendered here -->
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer Control Bar matching football game template -->
+        <footer class="controls">
+            <div class="logo-container">
+                <img src="../shared/assets/logo.png" alt="Майстерня Казок" class="footer-logo">
+            </div>
+
+            <div class="progress-container">
+                <button id="prev-btn" class="menu-btn" style="width: 44px; height: 44px; font-size: 18px;" title="Попереднє">◀</button>
+                <div id="progress-dots" class="progress-dots">
+                    <!-- Progress dots generated dynamically -->
+                </div>
+                <span id="step-counter" class="step-counter">1/8</span>
+                <button id="next-btn" class="menu-btn" style="width: 44px; height: 44px; font-size: 18px;" title="Наступне">▶</button>
+            </div>
+
+            <div class="action-buttons">
+                <button id="check-btn" class="new-game-btn" style="background: linear-gradient(135deg, #228B22 0%, #32CD32 100%); border-color: #0F4D0F;">ПЕРЕВІРИТИ</button>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- Modal 1: Level Select Modal -->
+    <div id="level-modal" class="modal-overlay">
+        <div class="modal-card">
+            <button id="level-modal-close" class="close-btn">✕</button>
+            <h2 class="modal-title">Вибір рівня навчальної гри</h2>
+            <div id="levels-grid" class="levels-grid">
+                <!-- Levels populated dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 2: Interactive Alphabet Explorer -->
+    <div id="alphabet-modal" class="modal-overlay">
+        <div class="modal-card">
+            <button id="alphabet-modal-close" class="close-btn">✕</button>
+            <h2 class="modal-title">📚 Інтерактивна Довідкова Абетка</h2>
+            
+            <div id="alphabet-grid" class="alphabet-grid">
+                <!-- 33 letters populated dynamically -->
+            </div>
+
+            <div class="letter-detail-box">
+                <div id="detail-letter" class="detail-big-letter">А</div>
+                <div class="detail-info">
+                    <div id="detail-sound" class="detail-sound">Звук: [а]</div>
+                    <div id="detail-desc" class="detail-desc">Голосний звук</div>
+                    <div id="detail-example" class="detail-example">Приклад: Автобус</div>
+                </div>
+                <button id="detail-speaker" class="speaker-btn" title="Прослухати">🔊</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 3: Victory Modal -->
+    <div id="victory-modal" class="modal-overlay">
+        <div class="modal-card victory-box">
+            <h2 class="modal-title" style="color: #2e7d32;">🎉 Рівень пройдено!</h2>
+            
+            <div id="victory-stars" class="stars-row">
+                <span class="star active">★</span>
+                <span class="star active">★</span>
+                <span class="star active">★</span>
+            </div>
+
+            <p id="victory-message" class="victory-message">Чудова робота! Ти справжній знавець звуків і букв!</p>
+
+            <div style="display: flex; gap: 14px; justify-content: center; margin-top: 24px;">
+                <button id="victory-replay-btn" class="btn-pink">Грати знову</button>
+                <button id="victory-next-btn" class="btn-green">Наступний рівень</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Shared & Game Scripts -->
+    <script src="../shared/js/shared-logic.js"></script>
+    <script src="questions-data.js"></script>
+    <script src="sound-engine.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
