@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Лопни правильну кульку — Бровко і Мурчик</title>
+    <!-- Shared Styles -->
+    <link rel="stylesheet" href="shared/css/base.css">
+    <link rel="stylesheet" href="shared/css/modals.css">
+    <link rel="stylesheet" href="shared/css/animations.css">
+    <!-- Game Specific Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="game-container">
+        <!-- Fixed-size stage, scaled to the screen by script.js -->
+        <div class="stage" id="stage">
+            <button class="img-btn btn-settings" id="menuBtn" aria-label="Налаштування">
+                <img src="assets/button_settings.png" alt="">
+            </button>
+            <button class="img-btn btn-sound" id="soundBtn" aria-label="Звук">
+                <img src="assets/button_sound.png" alt="">
+            </button>
+            <button class="img-btn btn-fullscreen" id="fullscreenBtn" aria-label="Повний екран">
+                <img src="assets/button_fullscreen.png" alt="">
+            </button>
+            <button class="btn-new" id="newGameBtn">Нова гра</button>
+
+            <div class="title">
+                <img src="assets/title_board.png" alt="">
+                <h1><span class="blue-text">Лопни</span> <span class="red-text">правильну</span>
+                    <span class="green-text">кульку!</span></h1>
+            </div>
+            <div class="subtitle" id="subtitle">Бровко і Мурчик тренуються рахувати</div>
+
+            <div class="round-board">
+                <img class="board-bg" src="assets/round_board.png" alt="">
+                <img class="trophy" src="assets/trophy.png" alt="">
+                <div class="round-info">
+                    <span id="roundLabel">Раунд 1 з 5</span>
+                    <div class="dots" id="dots"></div>
+                </div>
+            </div>
+
+            <!-- Panels are filled by script.js -->
+            <section class="player player-brovko" data-player="brovko"></section>
+            <section class="player player-murchyk" data-player="murchyk"></section>
+
+            <div class="banner" id="banner" hidden></div>
+            <div class="instruction" id="instruction" aria-live="polite"></div>
+            <img class="logo" src="shared/assets/logo.png" alt="Logo">
+        </div>
+
+        <!-- Settings Modal (also the start screen) -->
+        <div class="settings-modal show" id="settingsModal">
+            <div class="settings-content">
+                <h2 class="settings-title">Лопни правильну кульку</h2>
+
+                <div class="settings-section">
+                    <h3 class="section-title">Режим:</h3>
+                    <div class="radio-group">
+                        <label class="radio-label"><input type="radio" name="mode" value="duo" checked><span
+                                class="radio-custom"></span><span class="radio-text">Удвох</span></label>
+                        <label class="radio-label"><input type="radio" name="mode" value="solo"><span
+                                class="radio-custom"></span><span class="radio-text">Один</span></label>
+                    </div>
+                </div>
+
+                <div class="settings-section" data-solo hidden>
+                    <h3 class="section-title">Мій герой:</h3>
+                    <div class="radio-group">
+                        <label class="radio-label"><input type="radio" name="hero" value="brovko" checked><span
+                                class="radio-custom"></span><span class="radio-text">Бровко</span></label>
+                        <label class="radio-label"><input type="radio" name="hero" value="murchyk"><span
+                                class="radio-custom"></span><span class="radio-text">Мурчик</span></label>
+                    </div>
+                </div>
+
+                <div class="settings-section" data-solo hidden>
+                    <h3 class="section-title">Суперник (комп’ютер):</h3>
+                    <div class="radio-group">
+                        <label class="radio-label"><input type="radio" name="opponent" value="weak"><span
+                                class="radio-custom"></span><span class="radio-text">Слабкий</span></label>
+                        <label class="radio-label"><input type="radio" name="opponent" value="normal" checked><span
+                                class="radio-custom"></span><span class="radio-text">Звичайний</span></label>
+                        <label class="radio-label"><input type="radio" name="opponent" value="strong"><span
+                                class="radio-custom"></span><span class="radio-text">Сильний</span></label>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h3 class="section-title">Приклади:</h3>
+                    <div class="radio-group">
+                        <label class="radio-label"><input type="radio" name="difficulty" value="easy10" checked><span
+                                class="radio-custom"></span><span class="radio-text">До 10 (+ −)</span></label>
+                        <label class="radio-label"><input type="radio" name="difficulty" value="easy20"><span
+                                class="radio-custom"></span><span class="radio-text">До 20 (+ −)</span></label>
+                        <label class="radio-label"><input type="radio" name="difficulty" value="easy100"><span
+                                class="radio-custom"></span><span class="radio-text">До 100 (+ −)</span></label>
+                        <label class="radio-label"><input type="radio" name="difficulty" value="easy1000"><span
+                                class="radio-custom"></span><span class="radio-text">До 1000 (+ −)</span></label>
+                        <label class="radio-label"><input type="radio" name="difficulty" value="multTable"><span
+                                class="radio-custom"></span><span class="radio-text">Таблиця ×</span></label>
+                        <label class="radio-label"><input type="radio" name="difficulty" value="multDivTable"><span
+                                class="radio-custom"></span><span class="radio-text">Таблиця × ÷</span></label>
+                        <label class="radio-label"><input type="radio" name="difficulty" value="all100"><span
+                                class="radio-custom"></span><span class="radio-text">До 100 (усі дії)</span></label>
+                        <label class="radio-label"><input type="radio" name="difficulty" value="all1000"><span
+                                class="radio-custom"></span><span class="radio-text">До 1000 (усі дії)</span></label>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h3 class="section-title">Кількість раундів:</h3>
+                    <div class="radio-group">
+                        <label class="radio-label"><input type="radio" name="rounds" value="3"><span
+                                class="radio-custom"></span><span class="radio-text">3</span></label>
+                        <label class="radio-label"><input type="radio" name="rounds" value="5" checked><span
+                                class="radio-custom"></span><span class="radio-text">5</span></label>
+                        <label class="radio-label"><input type="radio" name="rounds" value="10"><span
+                                class="radio-custom"></span><span class="radio-text">10</span></label>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h3 class="section-title">Темп:</h3>
+                    <div class="radio-group">
+                        <label class="radio-label"><input type="radio" name="pace" value="fast"><span
+                                class="radio-custom"></span><span class="radio-text">Швидкий</span></label>
+                        <label class="radio-label"><input type="radio" name="pace" value="normal" checked><span
+                                class="radio-custom"></span><span class="radio-text">Звичайний</span></label>
+                        <label class="radio-label"><input type="radio" name="pace" value="calm"><span
+                                class="radio-custom"></span><span class="radio-text">Спокійний</span></label>
+                        <label class="radio-label"><input type="radio" name="pace" value="none"><span
+                                class="radio-custom"></span><span class="radio-text">Без часу</span></label>
+                    </div>
+                </div>
+
+                <p class="pace-hint" id="paceHint"></p>
+
+                <div class="settings-buttons">
+                    <button class="settings-apply-btn" id="applySettingsBtn">Грати</button>
+                    <button class="settings-cancel-btn" id="cancelSettingsBtn" hidden>Скасувати</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Modal -->
+        <div class="results-modal" id="resultsModal">
+            <div class="results-content">
+                <h2 class="results-title" id="resultsTitle"></h2>
+                <img class="winner-img" id="winnerImg" alt="">
+                <table class="results-table">
+                    <tr>
+                        <th></th>
+                        <th class="blue-text" id="nameBrovko">Бровко</th>
+                        <th class="red-text" id="nameMurchyk">Мурчик</th>
+                    </tr>
+                    <tr>
+                        <td>Виграні раунди</td>
+                        <td id="winsBrovko">0</td>
+                        <td id="winsMurchyk">0</td>
+                    </tr>
+                    <tr>
+                        <td>Лопнуті кульки</td>
+                        <td id="correctBrovko">0</td>
+                        <td id="correctMurchyk">0</td>
+                    </tr>
+                    <tr>
+                        <td>Помилки</td>
+                        <td id="wrongBrovko">0</td>
+                        <td id="wrongMurchyk">0</td>
+                    </tr>
+                </table>
+                <div class="results-buttons">
+                    <button class="results-new-game-btn" id="resultsNewGameBtn">Грати знову</button>
+                    <button class="results-settings-btn" id="resultsSettingsBtn">Налаштування</button>
+                </div>
+            </div>
+        </div>
+
+        <canvas id="confettiCanvas"></canvas>
+    </div>
+
+    <script src="shared/js/shared-logic.js"></script>
+    <script src="shared/js/game-engine.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

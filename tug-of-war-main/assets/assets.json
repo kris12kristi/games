@@ -1,0 +1,112 @@
+{
+  "background/meadow.png": {
+    "width": 1672,
+    "height": 941,
+    "transparent": false
+  },
+  "characters/brovko_avatar.png": {
+    "width": 465,
+    "height": 440,
+    "transparent": true
+  },
+  "characters/brovko_pull.png": {
+    "width": 460,
+    "height": 465,
+    "transparent": true
+  },
+  "characters/murchyk_avatar.png": {
+    "width": 455,
+    "height": 435,
+    "transparent": true
+  },
+  "characters/murchyk_pull.png": {
+    "width": 460,
+    "height": 465,
+    "transparent": true
+  },
+  "game/rope.png": {
+    "width": 465,
+    "height": 70,
+    "transparent": true
+  },
+  "game/rope_marker.png": {
+    "width": 195,
+    "height": 190,
+    "transparent": true
+  },
+  "ui/brovko_panel.png": {
+    "width": 345,
+    "height": 555,
+    "transparent": true
+  },
+  "ui/button_fullscreen.png": {
+    "width": 310,
+    "height": 310,
+    "transparent": true
+  },
+  "ui/button_new_game.png": {
+    "width": 485,
+    "height": 215,
+    "transparent": true
+  },
+  "ui/button_settings.png": {
+    "width": 310,
+    "height": 310,
+    "transparent": true
+  },
+  "ui/button_sound.png": {
+    "width": 310,
+    "height": 310,
+    "transparent": true
+  },
+  "ui/key_clear.png": {
+    "width": 315,
+    "height": 300,
+    "transparent": true
+  },
+  "ui/key_confirm.png": {
+    "width": 315,
+    "height": 300,
+    "transparent": true
+  },
+  "ui/key_number.png": {
+    "width": 305,
+    "height": 300,
+    "transparent": true
+  },
+  "ui/murchyk_panel.png": {
+    "width": 350,
+    "height": 555,
+    "transparent": true
+  },
+  "ui/paw_blue.png": {
+    "width": 310,
+    "height": 270,
+    "transparent": true
+  },
+  "ui/paw_red.png": {
+    "width": 310,
+    "height": 270,
+    "transparent": true
+  },
+  "ui/score_panel.png": {
+    "width": 485,
+    "height": 215,
+    "transparent": true
+  },
+  "ui/score_pill.png": {
+    "width": 455,
+    "height": 200,
+    "transparent": true
+  },
+  "ui/stopwatch.png": {
+    "width": 280,
+    "height": 315,
+    "transparent": true
+  },
+  "ui/title_board.png": {
+    "width": 495,
+    "height": 285,
+    "transparent": true
+  }
+}
